@@ -1,0 +1,16 @@
+{
+  "members": [],
+  "weeks": [],
+  "events": {
+    "elixir": {
+      "items": []
+    },
+    "plague": {
+      "items": [],
+      "difficulty": {}
+    },
+    "canyon": {
+      "items": []
+    }
+  }
+}

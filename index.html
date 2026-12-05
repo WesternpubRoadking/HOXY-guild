@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f7fc" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HOXY 길드원 관리" />
+  <meta name="description" content="HOXY 길드원·길드전 순위·참여 현황을 간편하게 관리하는 웹앱" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <title>HOXY 길드원 관리</title>
+  <style>
+    :root{--ink:#282943;--muted:#8d90a5;--line:#ebebf4;--bg:#f8f7fc;--white:#fff;--purple:#7667e8;--purpleSoft:#efecff;--pink:#f26b9e;--pinkSoft:#fff0f5;--green:#268e70;--greenSoft:#e8f8f1;--red:#e65c72;--redSoft:#fff0f2;--shadow:0 9px 28px rgba(65,54,112,.06)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #c3bbff;outline-offset:2px}input,select,textarea{color:var(--ink)}.app{max-width:760px;margin:auto;min-height:100dvh;padding-bottom:calc(94px + env(safe-area-inset-bottom))}header{padding:calc(19px + env(safe-area-inset-top)) 20px 12px;display:flex;align-items:center;gap:12px}header .logo{width:49px;height:49px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#8a72ff,#f477a8);box-shadow:0 5px 16px #a49bf655;color:#fff;font-weight:900;font-size:23px;letter-spacing:-3px}header .brand{font-weight:850;font-size:19px;letter-spacing:-.8px}header .sub{font-size:11.5px;color:var(--muted);margin-top:4px}header .star{margin-left:auto;color:#e6b35c;background:#fff8e9;padding:8px;border-radius:50%;font-size:20px}main{padding:8px 16px 28px}.hero{background:linear-gradient(120deg,#7669e6,#9f8bf4 60%,#f48ab0);color:white;padding:20px 21px 22px;border-radius:23px;box-shadow:0 12px 28px #8780d634;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:'✦';position:absolute;right:18px;top:2px;font-size:80px;opacity:.11}.hero .eyebrow{font-size:12px;opacity:.82;font-weight:700;letter-spacing:1px}.hero h1{font-size:23px;margin:7px 0 14px;font-weight:850;letter-spacing:-1px}.hero .miniStats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.hero .miniStats span{background:#ffffff30;border:1px solid #ffffff20;border-radius:10px;padding:7px 10px;font-size:12px}.hero b{font-size:15px}.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px;gap:12px}.sectionHead h2{margin:0;font-size:17px;letter-spacing:-.7px}.sectionHead small{color:var(--muted);font-weight:600}.card{background:#fff;border:1px solid #f1eff7;border-radius:19px;padding:17px;box-shadow:var(--shadow);margin:0 0 14px}.card h3{margin:0 0 7px;font-size:15px}.card .hint,.hint{font-size:12px;color:var(--muted);line-height:1.65}.small{font-size:12px}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:9px}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.wrap{flex-wrap:wrap}.grow{flex:1}.right{text-align:right}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mb0{margin-bottom:0}.divider{height:1px;background:var(--line);margin:14px 0}.field{width:100%;border:1px solid #e9e8f1;border-radius:12px;padding:12px 13px;background:#fcfbff;min-height:45px;outline:none}.field:focus{border-color:#a8a1f7;background:#fff}.field.smallField{min-height:39px;padding:9px 10px}.field::placeholder{color:#b5b4c3}textarea.field{line-height:1.6;resize:vertical;min-height:110px}.label{display:block;font-size:12px;font-weight:800;margin:0 0 7px}.btn{border:0;border-radius:12px;padding:11px 15px;min-height:43px;background:#f1effb;color:#6456cb;font-weight:800;white-space:nowrap}.btn.primary{background:linear-gradient(135deg,#7769e9,#997bee);color:#fff;box-shadow:0 6px 15px #7366df29}.btn.pink{background:var(--pinkSoft);color:var(--pink)}.btn.danger{background:var(--redSoft);color:var(--red)}.btn.plain{background:#f5f4f9;color:#77758a}.btn.outline{border:1px solid #e7e5f4;background:#fff;color:#6962bd}.btn.tiny{padding:7px 10px;min-height:32px;font-size:12px;border-radius:9px}.btn.wide{width:100%}.btn.pill{border-radius:99px}.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:100px;background:#f3f2f8;color:#77758b;font-size:11px;font-weight:800}.grade{display:inline-flex;align-items:center;justify-content:center;width:33px;min-width:33px;height:27px;border-radius:9px;font-weight:900;font-size:12px}.grade.R5{background:#ffe8ef;color:#d04c7d}.grade.R4{background:#fff2dc;color:#b7791c}.grade.R3{background:#eceaff;color:#6957db}.grade.R2{background:#e1f6ff;color:#2285b2}.grade.R1{background:#edf0f4;color:#7e8997}.gradebar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.gradebar .chip{padding:8px 10px;background:white;border:1px solid #efedf5;color:var(--ink)}.rosterGroup{margin:0 0 16px}.groupTitle{display:flex;align-items:center;justify-content:space-between;padding:0 2px 9px}.groupTitle strong{font-size:13px}.groupTitle .count{font-size:12px;color:var(--muted)}.memberGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.memberBtn{border:1px solid #eeedf7;border-radius:13px;background:#fff;min-height:53px;padding:10px 10px;display:flex;align-items:center;gap:8px;text-align:left;box-shadow:0 3px 10px #524c7908}.memberBtn .avatar{background:#f3f1ff;color:#8b7eef;font-size:16px;display:grid;place-items:center;border-radius:11px;width:31px;min-width:31px;height:31px}.memberBtn .name{font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}.memberBtn .chev{color:#c5c2d5}.empty{padding:30px 15px;text-align:center;border:1px dashed #dedbec;border-radius:18px;background:white;color:#9994ab;line-height:1.8}.empty .emoji{display:block;font-size:36px;margin-bottom:5px}.segment{display:flex;gap:4px;padding:5px;background:#edebf5;border-radius:15px;overflow-x:auto;margin-bottom:15px;scrollbar-width:none}.segment::-webkit-scrollbar{display:none}.segment button{flex:1;min-width:max-content;background:transparent;border:0;border-radius:11px;padding:11px 12px;color:#8b879c;font-size:12px;font-weight:850}.segment button.active{background:#fff;color:#6d5dcc;box-shadow:0 2px 9px #584e8f13}.scrollNotice{font-size:11px;color:#aba5b7;text-align:right;margin-bottom:8px}.tableScroll{overflow-x:auto;border:1px solid #efedf5;border-radius:16px;background:#fff;-webkit-overflow-scrolling:touch}.matrix{border-collapse:separate;border-spacing:0;min-width:565px;width:100%;font-size:12px}.matrix th{background:#f5f4ff;color:#7d76a2;text-align:center;white-space:nowrap;font-size:11px;padding:11px 8px;border-bottom:1px solid #eceaf7}.matrix td{padding:10px 8px;border-bottom:1px solid #f0eef6;text-align:center;height:55px}.matrix tr:last-child td{border-bottom:0}.matrix th.sticky,.matrix td.sticky{position:sticky;left:0;z-index:2;box-shadow:3px 0px 8px #e3dfed20;background:white;text-align:left;min-width:125px;max-width:150px}.matrix th.sticky{background:#f5f4ff;z-index:3}.matrix tbody tr:nth-child(even) td:not(.sticky){background:#fdfcff}.rankTable{table-layout:fixed!important}.rankTable th.sticky,.rankTable td.sticky{width:140px!important;min-width:140px!important;max-width:140px!important}.rankTable th:not(.sticky),.rankTable td:not(.sticky){width:148px;min-width:148px}.matrix .nameCell{font-weight:800;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.matrix .rankNo{font-weight:900;font-size:15px;color:#38344e}.matrix .score{font-size:10px;color:#a5a2b1;margin-top:3px}.matrix .weekGrade{font-size:10px;margin-top:3px;font-weight:850;color:var(--purple)}.dotO,.dotX,.dotNone{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:10px;font-weight:950;font-size:15px}.dotO{background:var(--greenSoft);color:var(--green)}.dotX{background:var(--redSoft);color:var(--red)}.dotNone{background:#f3f2f8;color:#adb0bd}.statsMini{display:flex;gap:9px;margin:11px 0 14px}.statsMini .statBox{flex:1;background:white;border:1px solid #f0eef6;border-radius:14px;padding:12px}.statsMini .statBox strong{display:block;font-size:20px;margin:4px 0}.statsMini .statBox span{color:var(--muted);font-size:11px}.listPlain{display:flex;flex-direction:column;gap:7px}.manageRow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #f0eef5;border-radius:12px;background:#fff}.manageRow .name{flex:1;min-width:0;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fileZone{border:2px dashed #dcd6fc;background:#f9f7ff;border-radius:16px;padding:19px 13px;text-align:center;display:block;cursor:pointer}.fileZone strong{display:block;color:#7663d9;font-size:14px;margin:8px 0 4px}.fileZone .emoji{font-size:30px}.fileZone .fileHint{font-size:12px;color:#9991c2}.fileList{font-size:12px;color:#6f689a;margin:8px 0;line-height:1.6;word-break:break-all}.notice{background:#f6f3ff;color:#7464b0;font-size:12px;padding:12px;border-radius:12px;line-height:1.7}.notice.warn{background:#fff8e7;color:#9b7836}.previewTop{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px}.previewTable{width:100%;border-collapse:collapse}.previewTable th{background:#f7f6fe;font-size:11px;color:#8c89a9;padding:9px 5px;text-align:left}.previewTable td{padding:6px 4px;border-bottom:1px solid #f2f0f9}.previewTable input{min-width:0;width:100%;border:1px solid #e9e6f2;background:#fff;padding:9px 7px;border-radius:8px;font-size:13px}.previewTable .removeRow{border:0;background:#fff0f2;color:#dd6075;padding:8px;border-radius:8px}.status{font-size:12px;color:#877ab9;margin-top:9px;line-height:1.6}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.weekItem{display:flex;align-items:center;gap:10px;border-bottom:1px solid #f0eef6;padding:10px 0}.weekItem:last-child{border:0}.weekItem .grow{min-width:0}.weekItem .title{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.weekItem .desc{font-size:11px;color:var(--muted);margin-top:4px}.modalBackdrop{position:fixed;inset:0;z-index:99;background:#26233f70;display:flex;align-items:flex-end;justify-content:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom))}.modal{width:min(100%,550px);max-height:89dvh;overflow-y:auto;background:white;border-radius:24px;padding:20px;box-shadow:0 20px 80px #15102d40}.modal h2{font-size:19px;margin:2px 0 14px}.modal .modalBtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}.toast{position:fixed;z-index:200;bottom:calc(95px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);background:#2c294a;color:#fff;padding:12px 18px;box-shadow:0 8px 24px #22224050;border-radius:14px;font-size:12px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.bottomNav{position:fixed;z-index:30;bottom:0;left:0;right:0;height:calc(75px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fffdfef7;border-top:1px solid #ece9f5;box-shadow:0 -5px 20px #61559a0b;display:flex;justify-content:center;backdrop-filter:blur(18px)}.bottomNav .navInner{width:min(100%,760px);display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:6px 10px}.bottomNav button{border:0;background:transparent;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#a2a0b3;font-size:10px;font-weight:800;min-width:0}.bottomNav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.bottomNav button.active{color:#7466dd;background:#f2f0ff}.bottomNav button.active svg{stroke-width:2.5}.helpText{margin-top:12px;color:#a09bad;font-size:11px;line-height:1.65}.menuHint{background:#faf8ff;padding:10px;border-radius:10px;font-size:11px;line-height:1.65;color:#8a80a5}.difficultySel{border:1px solid #e9e6f2;border-radius:9px;color:#6c64ac;background:#fff;padding:7px 5px;max-width:86px;min-height:33px;font-size:11px}.eventTable{min-width:500px}.eventTable .sticky{min-width:128px}.footerTiny{font-size:11px;text-align:center;color:#b2aec3;padding:5px 0 0}.invisible{display:none!important}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}@media(min-width:560px){main{padding-left:26px;padding-right:26px}.memberGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.modalBackdrop{align-items:center}.hero{padding:24px 26px}}
+
+    /* 닉네임 유사도 확인: 작은 iOS 화면에서도 편하게 확인 */
+    .nicknameReviewBackdrop{position:fixed;inset:0;z-index:160;display:flex;align-items:flex-end;justify-content:center;background:#26233f9c;padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
+    .nicknameReviewModal{background:#fff;border-radius:24px;width:min(100%,560px);max-height:89dvh;overflow:auto;box-shadow:0 22px 75px #1a15365c;padding:19px;-webkit-overflow-scrolling:touch}
+    .nicknameReviewModal h2{font-size:19px;letter-spacing:-.4px;margin:6px 0 9px}
+    .nicknameReviewModal .reviewList{max-height:51dvh;overflow-y:auto;display:flex;flex-direction:column;gap:9px;margin:12px 0}
+    .nicknameReviewModal .reviewItem{padding:12px;border:1px solid #ebe8fa;border-radius:14px;background:#fbfaff}
+    .nicknameReviewModal .reviewOriginal{font-weight:850;font-size:14px;word-break:break-word;margin-bottom:8px}
+    .nicknameReviewModal .reviewFrom{font-size:11px;font-weight:700;color:#a19ab4}
+    .nicknameReviewModal .reviewSelect{display:block;width:100%;min-height:43px;padding:8px;border:1px solid #ded9fa;border-radius:11px;background:white;color:#4f437f;font-size:13px}
+    .nicknameReviewModal .reviewButtons{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+    .nicknameReviewModal .reviewButtons .btn{flex-grow:1}
+    @media(min-width:560px){.nicknameReviewBackdrop{align-items:center}}
+
+    /* 길드전 순위 정렬 · 유사 닉네임 실시간 수정 */
+    .rankToolbar{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 12px}
+    .rankToolbar label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:850;color:#736b91;flex:1;min-width:138px}
+    .rankToolbar select{border-radius:12px;background:#fff;border:1px solid #e6e1f5;padding:10px 11px;min-height:43px;width:100%;color:#4c426c;font-weight:750}
+    .rankFocus{background:#f2edff!important}
+    .rankNameHints{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:5px;min-height:19px}
+    .rankHintText{font-size:10px;color:#c17a41}
+    .rankHintText.ok{color:#218d70}
+    .rankSuggestBtn{border:1px solid #e1d9ff;background:#f5f1ff;color:#6650ba;font-size:10px;padding:5px 7px;border-radius:8px;white-space:normal;word-break:break-all;text-align:left}
+    .previewTable td{vertical-align:top}
+    .reviewCallout{font-size:11px;background:#fff8e8;color:#a37533;border:1px solid #f5e6c5;border-radius:10px;padding:9px;margin:9px 0}
+
+    /* 사진 일괄 등록: 공통 위치 조정 및 iPhone 터치 편집 */
+    .photoBackdrop{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center;background:#272341aa;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+    .photoModal{width:min(100%,720px);max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:22px;padding:17px;box-shadow:0 20px 60px #14112666}
+    .photoModal h2{margin:3px 0 10px;font-size:18px}
+    .photoModal .photoHelp{font-size:11px;line-height:1.65;color:#8a83a3}
+    .photoFileList{display:flex;overflow-x:auto;gap:6px;padding:9px 0}
+    .photoFileList button{border:1px solid #e7e0f5;border-radius:9px;padding:7px 9px;white-space:nowrap;color:#6658a6;background:#fbfaff;font-size:11px}
+    .photoFileList button.on{background:#f0eaff;border-color:#aa9be8;font-weight:850}
+    .photoPicture{width:100%;position:relative;background:#222532;border-radius:11px;overflow:hidden;line-height:0;touch-action:pan-y}
+    .photoPicture>img{width:100%;display:block;height:auto}
+    .photoOverlay{position:absolute;inset:0;pointer-events:none}
+    .photoRow{position:absolute;left:1%;width:98%;border:1px dashed #fff8;box-sizing:border-box}
+    .photoRegion{position:absolute;border:2px solid var(--region-color);background:color-mix(in srgb,var(--region-color) 13%,transparent);border-radius:3px;box-sizing:border-box;pointer-events:none}
+    .photoRegion.first{pointer-events:auto;touch-action:none;cursor:grab}
+    .photoRegion.first.selected{z-index:4;border-width:3px;box-shadow:0 0 0 1px #fff}
+    .photoRegion:not(.selected){opacity:.62}
+    .photoRegion .photoTag{font-size:10px;color:#fff;line-height:14px;padding:0 4px;position:absolute;top:0;left:0;background:var(--region-color);font-weight:900;white-space:nowrap}
+    .photoHandle{display:none;width:22px;height:22px;background:#fff;position:absolute;border:3px solid var(--region-color);border-radius:7px;box-shadow:0 2px 4px #0005;touch-action:none}
+    .photoHandle.tl{top:-12px;left:-12px}.photoHandle.br{bottom:-12px;right:-12px}
+    .photoRegion.first.selected .photoHandle{display:block}
+    .photoFieldButtons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+    .photoFieldButtons button{min-width:0;border:1px solid #e2ddf2;border-radius:9px;padding:9px 2px;font-size:11px;font-weight:850;background:#fff;color:#635c75}
+    .photoFieldButtons button.on{background:#f1edff;color:#6852d0;border-color:#a393ef}
+    .photoControls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+    .photoControls label{display:grid;gap:4px;color:#796d91;font-size:10px;font-weight:850}
+    .photoControls input{min-width:0;width:100%;padding:8px 6px;font-size:12px;border:1px solid #e6e0f2;border-radius:8px;background:#fff}
+    .photoRowControls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:9px 0}
+    .photoRowControls label{min-width:0;display:grid;gap:5px;color:#796d91;font-size:10px;font-weight:850}
+    .photoRowControls input{width:100%;min-width:0;border:1px solid #e6e0f2;padding:8px 6px;border-radius:8px}
+    .photoResultRows{max-height:30dvh;overflow-y:auto;margin:8px 0;border:1px solid #ece8f5;border-radius:10px}
+    .photoResultLine{display:grid;grid-template-columns:1.4fr 1fr 30px;gap:6px;padding:7px;border-bottom:1px solid #f0edf7;align-items:center}
+    .photoResultLine input{width:100%;min-width:0;border-radius:8px;border:1px solid #e4ddf0;padding:9px 6px;font-size:12px}
+    .photoResultLine button{border:0;background:#fff0f0;color:#bf5477;padding:8px 3px;border-radius:7px}
+    .photoResultLine:has(.photoSingleName){grid-template-columns:1fr 30px}
+    .photoExtraActions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+    .photoExtraActions .btn{flex:1}
+    @media(min-width:560px){.photoBackdrop{align-items:center}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true">H♡</div>
+    <div><div class="brand">HOXY 길드원 관리</div><div class="sub">우리 길드를 더 편하게, 더 정확하게 ✨</div></div>
+    <div class="star" aria-hidden="true">✦</div>
+  </header>
+  <main id="screen"></main>
+  <div class="footerTiny">기기별 자동 저장 · 백업/기본 데이터 공유 지원</div>
+</div>
+<nav class="bottomNav" aria-label="하단 탭"><div class="navInner">
+ <button type="button" class="active" data-tab="roster" aria-label="길드원 목록"><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>길드원 목록</button>
+ <button type="button" data-tab="rank" aria-label="길드전 순위"><svg viewBox="0 0 24 24"><path d="M4 19V10h4v9M10 19V5h4v14M16 19v-7h4v7M2 19h20"/></svg>길드전 순위</button>
+ <button type="button" data-tab="events" aria-label="참여자 목록"><svg viewBox="0 0 24 24"><path d="m8 12 2.5 2.5L16 9"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>참여자 목록</button>
+ <button type="button" data-tab="manage" aria-label="길드원 관리"><svg viewBox="0 0 24 24"><path d="M12 8v8M8 12h8"/><circle cx="12" cy="12" r="9"/></svg>길드원 관리</button>
+</div></nav>
+<div id="modal-root"></div><div id="photo-root"></div><div class="toast" role="status" id="toast"></div>
+<script id="hoxy-default-data" type="application/json">{"members":[],"weeks":[],"events":{"elixir":{"items":[]},"plague":{"items":[],"difficulty":{}},"canyon":{"items":[]}}}</script>
+<script>
+(()=>{'use strict';
+const KEY='HOXY_GUILD_2026_V1';
+const grades=['R5','R4','R3','R2','R1'];
+const eventsInfo={elixir:{label:'비약 쟁탈전',hint:'입력한 명단에 이름이 있으면 O, 없으면 X로 표시해요.'},plague:{label:'역병의 단련',hint:'반대로 표시해요! 입력한 명단과 일치하면 X, 없으면 O예요. 난이도는 아래에서 길드원별로 설정할 수 있어요.'},canyon:{label:'협곡 대전',hint:'입력한 명단에 이름이 있으면 O, 없으면 X로 표시해요.'}};
+const emptyState=()=>({members:[],weeks:[],events:{elixir:{items:[]},plague:{items:[],difficulty:{}},canyon:{items:[]}}});
+function sanitizeState(d){let s=emptyState();if(!d||typeof d!=='object')return s;s.members=Array.isArray(d.members)?d.members.filter(x=>x&&typeof x.name==='string'&&grades.includes(x.grade)).map(x=>({id:String(x.id||uid()),name:x.name.trim(),grade:x.grade})).filter(x=>x.name):[];s.weeks=Array.isArray(d.weeks)?d.weeks.filter(x=>x&&typeof x.label==='string'&&Array.isArray(x.entries)).map(x=>({id:String(x.id||uid()),label:x.label.slice(0,60),createdAt:Number(x.createdAt)||Date.now(),entries:x.entries.filter(e=>e&&typeof e.name==='string'&&Number.isFinite(Number(e.score))&&Number(e.score)>=0).map(e=>({name:e.name.trim(),score:Math.floor(Number(e.score))}))})):[];for(const k of Object.keys(eventsInfo)){let e=d.events&&d.events[k];s.events[k]={items:Array.isArray(e?.items)?e.items.filter(x=>x&&typeof x.name==='string').map(x=>({name:x.name, difficulty:x.difficulty||''})):[],...(k==='plague'?{difficulty:e&&typeof e.difficulty==='object'&&e.difficulty?e.difficulty:{}}:{})};}return s;}
+let state,allowExternalSeed=false;try{const saved=localStorage.getItem(KEY);const initial=JSON.parse(document.querySelector('#hoxy-default-data')?.textContent||'null');state=sanitizeState(saved?JSON.parse(saved):initial);allowExternalSeed=!saved&&!state.members.length&&!state.weeks.length&&!Object.values(state.events).some(e=>e.items.length);if(!saved&&initial)localStorage.setItem(KEY,JSON.stringify(state));}catch{state=emptyState();}
+const screen=document.querySelector('#screen');let activeTab='roster',eventTab='all',manageTab='members',preview=[],selectedFiles=[],editWeekId=null,filterText='',ocrBusy=false,toastTimer;
+let rankSortMode='rank',rankSortWeekId=''; // Latest week's #1 appears first by default.
+const norm=s=>String(s??'').normalize('NFKC').replace(/\s/g,'').toLocaleLowerCase();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=> (globalThis.crypto?.randomUUID?.()||('h'+Date.now()+Math.random().toString(36).slice(2)));
+const sortedMembers=()=>[...state.members].sort((a,b)=>grades.indexOf(a.grade)-grades.indexOf(b.grade)||a.name.localeCompare(b.name,'ko'));
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('저장 공간이 부족합니다. 백업 후 다시 시도해 주세요.');return false;}}
+function toast(msg){const el=document.querySelector('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2900);}
+function gradeBadge(g){return `<span class="grade ${esc(g)}">${esc(g)}</span>`;}
+function hero(eyebrow,title,extra=''){return `<section class="hero"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><div class="miniStats">${extra}</div></section>`;}
+function empty(message,icon='♡'){return `<div class="empty"><span class="emoji">${icon}</span>${message}</div>`;}
+function setTab(name){activeTab=name;document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===name);b.setAttribute('aria-current',b.dataset.tab===name?'page':'false')});render();window.scrollTo({top:0,behavior:'instant'});}
+function render(){if(activeTab==='roster')renderRoster();else if(activeTab==='rank')renderRank();else if(activeTab==='events')renderEvents();else renderManage();}
+function renderRoster(){const people=sortedMembers();let html=hero('MEMBERS • HOXY','길드원 목록 💗',`<span>전체 <b>${people.length}</b>명</span><span>R5 · R4 · R3 · R2 · R1</span>`);html+=`<div class="gradebar">${grades.map(g=>`<span class="chip">${gradeBadge(g)} ${people.filter(m=>m.grade===g).length}명</span>`).join('')}</div>`;html+=`<div class="card" style="padding:11px;margin-bottom:17px"><input class="field" id="rosterSearch" placeholder="🔎 길드원 닉네임 검색" value="${esc(filterText)}" aria-label="길드원 검색"></div>`;let visible=people.filter(m=>norm(m.name).includes(norm(filterText)));if(!people.length)html+=empty('등록된 길드원이 없어요.<br>하단의 <b>길드원 관리</b>에서 추가해 주세요.','🐣');else if(!visible.length)html+=empty('검색 결과가 없어요.','🔎');else for(let g of grades){const group=visible.filter(m=>m.grade===g);if(!group.length)continue;html+=`<section class="rosterGroup"><div class="groupTitle"><strong>${gradeBadge(g)} &nbsp; ${g} 길드원</strong><span class="count">${group.length}명</span></div><div class="memberGrid">${group.map(m=>`<button type="button" class="memberBtn" data-edit-member="${esc(m.id)}" aria-label="${esc(m.name)} 수정 또는 삭제"><span class="avatar">♥</span><span class="name">${esc(m.name)}</span><span class="chev">›</span></button>`).join('')}</div></section>`;}html+=`<div class="helpText">길드원을 누르면 닉네임·등급을 수정하거나 삭제할 수 있어요.</div>`;screen.innerHTML=html;document.querySelector('#rosterSearch').addEventListener('input',e=>{const pos=e.target.selectionStart;filterText=e.target.value; // Update only member groups without losing focus
+const old=e.target;let after=old.closest('.card').nextElementSibling;while(after){let next=after.nextElementSibling;if(after.classList.contains('rosterGroup')||after.classList.contains('empty'))after.remove();after=next;}
+const list=sortedMembers().filter(m=>norm(m.name).includes(norm(filterText)));const anchor=document.querySelector('#rosterSearch').closest('.card');let groupHtml='';if(!list.length)groupHtml=empty('검색 결과가 없어요.','🔎');else for(const g of grades){const group=list.filter(m=>m.grade===g);if(!group.length)continue;groupHtml+=`<section class="rosterGroup"><div class="groupTitle"><strong>${gradeBadge(g)} &nbsp; ${g} 길드원</strong><span class="count">${group.length}명</span></div><div class="memberGrid">${group.map(m=>`<button type="button" class="memberBtn" data-edit-member="${esc(m.id)}"><span class="avatar">♥</span><span class="name">${esc(m.name)}</span><span class="chev">›</span></button>`).join('')}</div></section>`;};anchor.insertAdjacentHTML('afterend',groupHtml);});}
+function recentWeeks(){return [...state.weeks].sort((a,b)=>b.createdAt-a.createdAt).slice(0,4);}
+function rankRows(week){const entries=[...week.entries].sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'ko'));const ranking=new Map();entries.forEach((e,i)=>{let k=norm(e.name);if(!ranking.has(k)){let rank=entries.findIndex(x=>x.score===e.score)+1;ranking.set(k,{...e,rank});}});return ranking;}
+function weekGrade(member,score){if(member.grade==='R4'||member.grade==='R5')return member.grade;if(score<=20000000)return 'R1';if(score<=40000000)return 'R2';return 'R3';}
+function averageRankRows(rows,weeks=recentWeeks()){
+ const maps=weeks.map(rankRows);
+ const avg=name=>{const ranks=maps.map(m=>m.get(norm(name))?.rank).filter(Number.isFinite);return ranks.length?ranks.reduce((a,b)=>a+b,0)/ranks.length:Infinity;};
+ return rows.map((row,i)=>({row,i,avg:avg(row.name)})).sort((a,b)=>(a.avg-b.avg)||a.i-b.i);
+}
+function exportWeekPDF(all=false){
+ const average=document.getElementById('pdfOrder')?.value==='average';
+ const selected=state.weeks.find(x=>x.id===document.getElementById('pdfWeek').value);
+ const weeks=all?[...state.weeks].sort((a,b)=>a.createdAt-b.createdAt):selected?[selected]:[];if(!weeks.length)return;
+ const pages=[];const W=1240,H=1754,per=32;
+ if(all){
+ const maps=weeks.map(rankRows), members=new Map(state.members.map(m=>[norm(m.name),m]));
+ const base=rankDisplayRows();
+ const rows=(average?averageRankRows(base):base.map(row=>({row,avg:Infinity}))).map(({row,avg})=>[norm(row.name),row.name,avg]);
+ const perPage=29, perGroup=4, groups=Math.ceil(weeks.length/perGroup), rowPages=Math.max(1,Math.ceil(rows.length/perPage));
+ for(let group=0;group<groups;group++)for(let page=0;page<rowPages;page++){
+ const start=group*perGroup, subset=weeks.slice(start,start+perGroup), c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ const text=(v,x,y,size=26,color='#282943',align='left',bold=false,max=undefined)=>{g.font=`${bold?'bold ':''}${size}px -apple-system, sans-serif`;g.fillStyle=color;g.textAlign=align;g.fillText(String(v),x,y,max)};
+ g.fillStyle='#7667e8';g.fillRect(0,0,W,18);text('HOXY 길드전 전체 주차 점수',65,95,46,'#282943','left',true);text(`전체 ${weeks.length}주 · ${rows.length}명 · ${average?"최근 4주 평균 순위순":"웹앱 표시 순서"}`,65,155,28);text(`주차 ${start+1}–${start+subset.length} / ${weeks.length} · — : 기록 없음`,65,200,24,'#7667e8');
+ const left=65,nw=300,cw=810/subset.length;g.fillStyle='#efecff';g.fillRect(left,230,1110,65);text(average?'닉네임 / 평균 순위':'닉네임',left+12,270,25,'#5549a5','left',true);
+ subset.forEach((w,j)=>text(w.label,left+nw+cw*(j+.5),270,23,'#5549a5','center',true,cw-12));
+ rows.slice(page*perPage,(page+1)*perPage).forEach(([k,name,avg],i)=>{const y=295+i*46;if(i%2===0){g.fillStyle='#f8f7fc';g.fillRect(left,y,1110,46)}text(average?`${name} (${Number.isFinite(avg)?avg.toFixed(2):'—'})`:name,left+12,y+31,25,'#282943','left',true,nw-24);subset.forEach((w,j)=>{const e=maps[start+j].get(k);const x=left+nw+cw*j; if(e){const grade=weekGrade(members.get(k),e.score);text(fmt(e.score),x+cw-48,y+31,23,'#282943','right',false,cw-55);text(grade,x+cw-23,y+31,21,grade==='R1'?'#d34b61':'#5549a5','center',true,39)}else{text('—',x+cw/2,y+31,24,'#aaa6b6','center')}});});
+ g.strokeStyle='#e4e0ef';for(let j=0;j<subset.length;j++){const x=left+nw+cw*j;g.beginPath();g.moveTo(x,230);g.lineTo(x,295+Math.min(perPage,Math.max(0,rows.length-page*perPage))*46);g.stroke()}
+ text('HOXY | 닉네임별 주차 점수 비교',65,1690,21,'#77758a');text(`${group*rowPages+page+1} / ${groups*rowPages}`,1175,1690,21,'#77758a','right');pages.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.94).split(',')[1]),x=>x.charCodeAt(0)));
+ }
+ }else for(const w of weeks){
+ const lookup=rankRows(w), members=new Map(state.members.map(m=>[norm(m.name),m]));
+ const base=[...lookup.values()].sort((a,b)=>a.rank-b.rank);
+ const rows=(average?averageRankRows(base).map(x=>x.row):base).map(e=>[String(e.rank),e.name,fmt(e.score),members.has(norm(e.name))?weekGrade(members.get(norm(e.name)),e.score):'미등록']);
+ for(let start=0;start<Math.max(1,rows.length);start+=per){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);const text=(v,x,y,size=26,color='#282943',align='left',bold=false,max=undefined)=>{g.font=`${bold?'bold ':''}${size}px -apple-system, sans-serif`;g.fillStyle=color;g.textAlign=align;g.fillText(v,x,y,max)};
+ g.fillStyle='#7667e8';g.fillRect(0,0,W,18);text('HOXY 길드전 순위',65,95,48,'#282943','left',true);text(w.label,65,153,36,'#7667e8','left',true,1110);text(`기록 ${rows.length}명  ·  ${average?"최근 4주 평균 순위순":"순위 오름차순"}`,65,200,25);g.fillStyle='#efecff';g.fillRect(65,230,1110,48);text('순위',120,263,25,'#5549a5','center',true);text('닉네임',210,263,25,'#5549a5','left',true);text('점수',965,263,25,'#5549a5','right',true);text('등급',1090,263,25,'#5549a5','center',true);
+ rows.slice(start,start+per).forEach((r,i)=>{const y=278+i*42;if(i%2===0){g.fillStyle='#f8f7fc';g.fillRect(65,y,1110,42)}text(r[0],120,y+29,26,'#282943','center',true);text(r[1],210,y+29,26,'#282943','left',false,515);text(r[2],965,y+29,26,'#282943','right',true,225);text(r[3],1090,y+29,24,r[3]==='R1'?'#d34b61':'#5549a5','center',true);});
+ text('HOXY  |  저장된 주차 점수 기준',65,1690,21,'#77758a');text(`${Math.floor(start/per)+1} / ${Math.max(1,Math.ceil(rows.length/per))}`,1175,1690,21,'#77758a','right');pages.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.94).split(',')[1]),x=>x.charCodeAt(0)));}
+ }
+ const enc=new TextEncoder(),parts=[],offsets=[0];let pos=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);pos+=b.length};const obj=(n,body)=>{offsets[n]=pos;add(`${n} 0 obj\n`);body();add('\nendobj\n')};add('%PDF-1.4\n');obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>add(`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`));pages.forEach((jpg,i)=>{const n=3+i*3;obj(n,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im ${n+1} 0 R >> >> /Contents ${n+2} 0 R >>`));obj(n+1,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);add(jpg);add('\nendstream')});const stream='q 595.28 0 0 841.89 0 0 cm /Im Do Q\n';obj(n+2,()=>add(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`))});const cross=pos;add(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);for(let i=1;i<offsets.length;i++)add(`${String(offsets[i]).padStart(10,'0')} 00000 n \n`);add(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${cross}\n%%EOF\n`);const blob=new Blob(parts,{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`HOXY_길드전_${(all?'전체주차':weeks[0].label).replace(/[\\/:*?"<>|]/g,'_')}.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('PDF 내보내기를 실행했어요.');
+}
+
+function rankDisplayRows(){
+  const people=sortedMembers(),weeks=recentWeeks(),lookups=weeks.map(rankRows);
+  if(weeks.length&&!weeks.some(w=>w.id===rankSortWeekId))rankSortWeekId=weeks[0].id;
+  const focusIndex=Math.max(0,weeks.findIndex(w=>w.id===rankSortWeekId)),focusLookup=lookups[focusIndex];
+  let rows=people;
+  if(rankSortMode==='rank'&&focusLookup){
+    rows=[...people].sort((a,b)=>{
+      const ar=focusLookup.get(norm(a.name))?.rank??Infinity,br=focusLookup.get(norm(b.name))?.rank??Infinity;
+      return ar-br||grades.indexOf(a.grade)-grades.indexOf(b.grade)||a.name.localeCompare(b.name,'ko');
+    });
+  }
+  return rows;
+}
+function renderRank(){
+  const people=sortedMembers(),weeks=recentWeeks(),lookups=weeks.map(rankRows),rows=rankDisplayRows();
+  const focusIndex=Math.max(0,weeks.findIndex(w=>w.id===rankSortWeekId));
+  let html=hero('WEEKLY RANKINGS','길드전 순위 🏆',`<span>최근 <b>${weeks.length}</b>주</span><span>길드원 <b>${people.length}</b>명</span>`);
+  html+=`<div class="notice">주간 등급 기준: <b>2천만 이하 R1</b> · <b>2천만 초과~4천만 이하 R2</b> · <b>4천만 초과 R3</b>. 기존 R4·R5는 유지되고 길드원 목록의 등급은 바뀌지 않아요.</div>`;
+  if(!weeks.length){html+=`<div class="mt16">${empty('등록된 주차가 없어요.<br>길드원 관리 → 길드전 순위 입력에서 추가해 주세요.','🏆')}</div>`;}
+  else{
+    html+=`<div class="rankToolbar"><label for="rankSortMode">표시 순서<select id="rankSortMode"><option value="rank" ${rankSortMode==='rank'?'selected':''}>🏆 순위 오름차순 (1위 →)</option><option value="grade" ${rankSortMode==='grade'?'selected':''}>R5 → R1 등급순</option></select></label><label for="rankSortWeek">순위 정렬 기준 주차<select id="rankSortWeek" ${rankSortMode==='grade'?'disabled':''}>${weeks.map(w=>`<option value="${esc(w.id)}" ${rankSortWeekId===w.id?'selected':''}>${esc(w.label)}</option>`).join('')}</select></label></div>`;
+    html+=`<div class="card mt12"><h3>주차별 PDF 내보내기</h3><label>PDF 정렬 방식<select id="pdfOrder" class="field"><option value="default">기존 순서</option><option value="average">최근 4주 평균 순위 오름차순</option></select></label><div class="hint mt8">평균 순위는 최근 4주 중 기록이 있는 주차만 계산하며, 기록이 전혀 없으면 마지막에 표시합니다.</div><div class="row"><select id="pdfWeek" class="field grow" aria-label="PDF 주차 선택">${[...state.weeks].sort((a,b)=>b.createdAt-a.createdAt).map(w=>`<option value="${esc(w.id)}" ${w.id===rankSortWeekId?'selected':''}>${esc(w.label)}</option>`).join('')}</select><button id="exportWeekPDF" class="btn primary">PDF 저장</button></div><div class="hint mt8">선택한 주차의 전체 기록을 위 정렬 방식에 따라 저장합니다.</div><button id="exportAllPDF" class="btn outline wide mt12">전체 주차 PDF 저장 (${state.weeks.length}주)</button><div class="hint mt8">선택한 정렬 방식으로 모든 주차 점수와 R등급을 가로 비교합니다. 4주를 초과하면 닉네임을 반복 표시하여 다음 페이지에 이어집니다.</div></div>`;
+    html+=`<div class="scrollNotice">${rankSortMode==='rank'?`<b>${esc(weeks[focusIndex].label)}</b> 1위부터 정렬 · 미기록자 하단 표시 · `:''}← 표를 좌우로 밀어 최근 4주를 확인하세요 →</div>`;
+    html+=`<div class="tableScroll"><table class="matrix rankTable" style="min-width:${140+weeks.length*148}px"><thead><tr><th class="sticky">길드원 · 등급</th>${weeks.map((w,i)=>`<th class="${rankSortMode==='rank'&&i===focusIndex?'rankFocus':''}" title="${esc(w.label)}">${esc(w.label)}</th>`).join('')}</tr></thead><tbody>${rows.map(m=>`<tr><td class="sticky"><div class="nameCell">${esc(m.name)}</div><div style="margin-top:5px">${gradeBadge(m.grade)}</div></td>${weeks.map((w,i)=>{const e=lookups[i].get(norm(m.name));return e?`<td class="${rankSortMode==='rank'&&i===focusIndex?'rankFocus':''}"><div class="rankNo">#${e.rank}</div><div class="score">${fmt(e.score)}점</div><div class="weekGrade">${weekGrade(m,e.score)}</div></td>`:`<td class="muted ${rankSortMode==='rank'&&i===focusIndex?'rankFocus':''}">—</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if(!people.length)html+=`<div class="mt12 hint">순위에 표시할 길드원 목록을 먼저 등록해 주세요.</div>`;
+    const unmatched=weeks.map(w=>{const ms=w.entries.filter(e=>!state.members.some(m=>norm(m.name)===norm(e.name)));return ms.length?`${w.label}: ${ms.length}명` :''}).filter(Boolean);
+    if(unmatched.length)html+=`<div class="notice warn mt12">길드원 목록에 없는 닉네임: ${esc(unmatched.join(' · '))}. 길드원 목록에 등록하거나 입력된 이름을 수정해 주세요.</div>`;
+  }
+  screen.innerHTML=html;
+  document.getElementById("exportWeekPDF")?.addEventListener("click",()=>exportWeekPDF(false));
+  document.getElementById("exportAllPDF")?.addEventListener("click",()=>exportWeekPDF(true));
+}
+function membership(m,k){const found=state.events[k].items.some(x=>norm(x.name)===norm(m.name));return k==='plague'?!found:found;}
+function dot(value){return `<span class="${value?'dotO':'dotX'}">${value?'O':'X'}</span>`;}
+function eventStats(k){return state.members.filter(m=>membership(m,k)).length;}
+function renderEvents(){const people=sortedMembers();let html=hero('GUILD EVENTS','참여자 목록 🎯',`<span>길드원 <b>${people.length}</b>명</span><span>콘텐츠 <b>3</b>개</span>`);html+=`<div class="segment">${[{key:'all',label:'전체 현황'},...Object.entries(eventsInfo).map(([key,v])=>({key,label:v.label}))].map(o=>`<button data-event-tab="${o.key}" class="${eventTab===o.key?'active':''}">${o.label}</button>`).join('')}</div>`;if(eventTab==='all'){html+=`<div class="statsMini">${Object.entries(eventsInfo).map(([k,v])=>`<div class="statBox"><span>${v.label}</span><strong>${eventStats(k)}<small style="font-size:11px;color:#aca5c0"> / ${people.length}</small></strong></div>`).join('')}</div><div class="scrollNotice">← 좌우로 이동하여 참여 상태 확인 →</div><div class="tableScroll"><table class="matrix eventTable"><thead><tr><th class="sticky">길드원</th><th>비약 쟁탈전</th><th>역병의 단련</th><th>협곡 대전</th></tr></thead><tbody>${people.map(m=>`<tr><td class="sticky"><div class="nameCell">${esc(m.name)}</div><div class="mt8">${gradeBadge(m.grade)}</div></td><td>${dot(membership(m,'elixir'))}</td><td>${dot(membership(m,'plague'))}${state.events.plague.difficulty[m.id]?`<div class="score">${esc(state.events.plague.difficulty[m.id])}단계</div>`:''}</td><td>${dot(membership(m,'canyon'))}</td></tr>`).join('')}</tbody></table></div>`;html+=`<div class="helpText">O = 참여 · X = 미참여. 역병의 단련은 입력 명단과 일치할 때 X로 반대로 표시합니다.</div>`;if(!people.length)html+=`<div class="mt12">${empty('길드원 목록을 먼저 추가해 주세요.')}</div>`;}else{const info=eventsInfo[eventTab],rows=state.events[eventTab].items;html+=`<div class="card"><h3>${info.label} · 명단 입력</h3><p class="hint">${info.hint}</p><label class="label" for="eventNames">닉네임 한 줄에 한 명씩 입력</label><textarea id="eventNames" class="field" placeholder="금쪽이&#10;탄이&#10;까악이">${esc(rows.map(x=>eventTab==='plague'&&x.difficulty?`${x.name}, ${x.difficulty}`:x.name).join('\n'))}</textarea><button type="button" class="btn outline wide mt8" data-open-photo="${eventTab}">📷 사진으로 명단 등록 · 위치 직접 조정</button><div class="row mt12"><button class="btn primary grow" data-save-event="${eventTab}">명단 반영하기</button><button class="btn danger" data-clear-event="${eventTab}">비우기</button></div><div class="helpText">명단 수정 후 반드시 '명단 반영하기'를 눌러 저장하세요. 중복 닉네임은 자동으로 하나로 합쳐집니다.${eventTab==='plague'?' 난이도는 <b>닉네임, 난이도</b> 형태로 일괄 입력하거나 아래에서 한 명씩 설정할 수 있어요.':''} 비슷한 닉네임은 등록 전에 변경 여부를 물어봐요.</div></div>`;const extras=rows.filter(x=>!state.members.some(m=>norm(m.name)===norm(x.name)));if(extras.length)html+=`<div class="notice warn">길드원 목록에 없는 입력 이름 (${extras.length}명): ${esc(extras.map(x=>x.name).join(', '))}</div>`;html+=`<div class="sectionHead mt16"><h2>길드원별 확인</h2><small>O ${eventStats(eventTab)} · X ${people.length-eventStats(eventTab)}</small></div>`;if(eventTab==='plague')html+=`<div class="notice mb0">난이도는 길드원별로 개별 설정할 수 있으며, 참여 상태(O/X)와 별도로 저장됩니다.</div>`;html+=`<div class="card" style="padding:8px 12px">${people.length?people.map(m=>`<div class="manageRow" style="border:0;border-bottom:1px solid #f0eef6;border-radius:0;padding:12px 3px"><span class="name">${gradeBadge(m.grade)} <span style="margin-left:5px">${esc(m.name)}</span></span>${dot(membership(m,eventTab))}${eventTab==='plague'?`<input class="difficultySel" type="number" min="1" step="1" inputmode="numeric" data-difficulty="${esc(m.id)}" aria-label="${esc(m.name)} 난이도" value="${esc(state.events.plague.difficulty[m.id]||'')}" placeholder="단계">`:''}</div>`).join(''):empty('등록된 길드원이 없어요.')}</div>`;}screen.innerHTML=html;}
+function parseNames(text){const results=new Map();text.split(/\r?\n/).forEach(x=>{const v=x.trim();if(v)results.set(norm(v),{name:v});});return [...results.values()];}
+ function parsePlagueNames(text){const results=new Map();text.split(/\r?\n/).forEach(x=>{const raw=x.trim();if(!raw)return;const m=raw.match(/^(.*?)[,|\t]\s*(\d{1,3})\s*(?:단계)?$/);const name=(m?m[1]:raw).trim(),difficulty=m?String(Number(m[2])):'';if(name)results.set(norm(name),{name,difficulty});});return [...results.values()];}
+// Confirm possible OCR / typing mistakes against the already registered guild roster.
+// No similar nickname is silently replaced; each proposed correction is opt-in.
+function nicknameDistance(a,b){
+  const aa=Array.from(a),bb=Array.from(b),n=aa.length,m=bb.length;
+  if(!n)return m;if(!m)return n;
+  let prev=Array.from({length:m+1},(_,i)=>i),prev2=null;
+  for(let i=1;i<=n;i++){
+    const cur=[i];
+    for(let j=1;j<=m;j++){
+      let value=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(aa[i-1]===bb[j-1]?0:1));
+      if(prev2&&i>1&&j>1&&aa[i-1]===bb[j-2]&&aa[i-2]===bb[j-1])value=Math.min(value,prev2[j-2]+1);
+      cur[j]=value;
+    }
+    prev2=prev;prev=cur;
+  }
+  return prev[m];
+}
+function nicknameSuggestions(raw){
+  const typed=norm(raw),size=Array.from(typed).length;
+  if(size<2||size>45)return [];
+  if(state.members.some(m=>norm(m.name)===typed))return [];
+  const found=[];
+  for(const m of state.members){
+    const known=norm(m.name),len=Array.from(known).length;
+    if(!known||Math.abs(size-len)>Math.max(2,Math.floor(Math.max(size,len)/4)))continue;
+    const d=nicknameDistance(typed,known),length=Math.max(size,len);
+    if(d===0)continue;
+    // One typo for short names; up to two for longer names (OCR may merge/split glyphs).
+    const allowed=length>=4?2:1;
+    if(d>allowed)continue;
+    // With four-character names, two differences are only plausible when the initial matches.
+    if(length===4&&d===2&&Array.from(typed)[0]!==Array.from(known)[0])continue;
+    // Two-character nicknames are ambiguous: require the first character to be identical.
+    if(length<=2&&Array.from(typed)[0]!==Array.from(known)[0])continue;
+    let prefix=0;while(prefix<Math.min(size,len)&&Array.from(typed)[prefix]===Array.from(known)[prefix])prefix++;
+    const confidence=1-d/length+Math.min(0.09,prefix*.012);
+    found.push({member:m,confidence,d});
+  }
+  return found.sort((a,b)=>b.confidence-a.confidence||a.d-b.d||a.member.name.localeCompare(b.member.name,'ko')).slice(0,3);
+}
+function closeNicknameReview(){document.querySelector('#nicknameReviewBackdrop')?.remove();}
+function withNicknameReview(items,commit,context='일괄 등록'){
+  const names=new Map();
+  for(const item of items){
+    const name=String(item?.name||'').trim(),key=norm(name);
+    if(key&&!names.has(key)){
+      const choices=nicknameSuggestions(name);
+      if(choices.length)names.set(key,{name,choices});
+    }
+  }
+  if(!names.size){commit(items);return;}
+  const rows=[...names.entries()];
+  const review=document.createElement('div');review.id='nicknameReviewBackdrop';review.className='nicknameReviewBackdrop';
+  review.innerHTML=`<div class="nicknameReviewModal" role="dialog" aria-modal="true" aria-labelledby="nicknameReviewTitle">
+    <div class="chip">💗 HOXY · 닉네임 확인</div>
+    <h2 id="nicknameReviewTitle">비슷한 닉네임 ${rows.length}건 발견!</h2>
+    <p class="hint"><b>${esc(context)}</b> 전에 기존 길드원 이름과 비슷한 입력을 찾았어요. <b>변경 여부를 직접 선택</b>해 주세요. 기본값은 원래 입력값 유지입니다.</p>
+    <div class="row between"><span class="small muted">이름별로 변경하거나 유지할 수 있어요.</span><button type="button" class="btn tiny outline" id="reviewSelectAll">모두 추천 이름 선택</button></div>
+    <div class="reviewList">${rows.map(([key,obj],idx)=>`<div class="reviewItem"><div class="reviewFrom">입력된 이름</div><div class="reviewOriginal">${esc(obj.name)}</div><label class="label" for="nicknamePick${idx}">등록된 길드원 이름으로 변경할까요?</label><select class="reviewSelect" id="nicknamePick${idx}" data-review-key="${esc(key)}"><option value="">↳ 원래 입력값 유지</option>${obj.choices.map(x=>`<option value="${esc(x.member.id)}">↳ ${esc(x.member.name)} (${x.member.grade}) 로 변경</option>`).join('')}</select></div>`).join('')}</div>
+    <div class="notice warn">제안은 유사도 기준이므로 실제 다른 길드원일 수 있어요. 잘못 바뀌지 않도록 선택한 이름만 변경합니다. 바뀐 결과는 중복 닉네임을 한 번 더 합쳐 등록합니다.</div>
+    <div class="reviewButtons"><button type="button" class="btn plain" id="reviewCancel">취소 · 다시 수정</button><button type="button" class="btn outline" id="reviewKeep">원본 그대로 등록</button><button type="button" class="btn primary" id="reviewApply">선택대로 등록</button></div>
+  </div>`;
+  document.body.appendChild(review);
+  review.querySelector('#reviewCancel').onclick=closeNicknameReview;
+  review.querySelector('#reviewSelectAll').onclick=()=>review.querySelectorAll('[data-review-key]').forEach(el=>{if(el.options.length>1)el.selectedIndex=1;});
+  function finish(applyChanges){
+    const chosen=new Map();
+    if(applyChanges){
+      for(const select of review.querySelectorAll('[data-review-key]')){
+        const member=state.members.find(m=>m.id===select.value);
+        if(member)chosen.set(select.dataset.reviewKey,member.name);
+      }
+    }
+    const updated=items.map(row=>({...row,name:chosen.get(norm(row.name))||row.name}));
+    closeNicknameReview();commit(updated);
+  }
+  review.querySelector('#reviewKeep').onclick=()=>finish(false);
+  review.querySelector('#reviewApply').onclick=()=>finish(true);
+  review.addEventListener('click',e=>{if(e.target===review)closeNicknameReview();});
+}
+function finishMembersBulk(items,grade){
+  let added=0,skipped=0;
+  const unique=new Set();
+  for(const item of items){
+    const name=item.name.trim(),key=norm(name);
+    if(!key||unique.has(key)||state.members.some(m=>norm(m.name)===key)){skipped++;continue;}
+    unique.add(key);state.members.push({id:uid(),name,grade});added++;
+  }
+  if(added)save();render();toast(`${added}명 추가 · ${skipped}명 중복/기존 길드원 제외`);
+}
+function finishEventNames(key,items){
+  const deduped=new Map();
+  for(const item of items){
+    const id=norm(item.name);if(!id)continue;
+    if(deduped.has(id)){
+      const existing=deduped.get(id);
+      if(!existing.difficulty&&item.difficulty)existing.difficulty=item.difficulty;
+    }else deduped.set(id,{...item});
+  }
+  state.events[key].items=[...deduped.values()];
+  if(key==='plague')for(const x of state.events.plague.items){
+    const m=state.members.find(z=>norm(z.name)===norm(x.name));
+    if(m&&x.difficulty)state.events.plague.difficulty[m.id]=x.difficulty;
+  }
+  save();render();toast(`${eventsInfo[key].label} · ${state.events[key].items.length}명 명단 반영 완료`);
+}
+function renderManage(){let html=hero('HOXY CONTROL ROOM','길드원 관리 ⚙️',`<span>등록 길드원 <b>${state.members.length}</b>명</span><span>순위 기록 <b>${state.weeks.length}</b>주</span>`);html+=`<div class="segment"><button data-manage-tab="members" class="${manageTab==='members'?'active':''}">👥 길드원 관리</button><button data-manage-tab="weeks" class="${manageTab==='weeks'?'active':''}">🏆 길드전 순위 입력</button><button data-manage-tab="backup" class="${manageTab==='backup'?'active':''}">💾 백업</button></div>`;if(manageTab==='members')html+=manageMembers();else if(manageTab==='weeks')html+=manageWeeks();else html+=manageBackup();screen.innerHTML=html;refreshSelectedFiles();}
+function manageMembers(){let html=`<div class="card"><h3>길드원 한 명 추가</h3><div class="grid2"><div style="grid-column:span 1"><label class="label" for="newName">닉네임</label><input id="newName" class="field" placeholder="닉네임 입력"></div><div><label class="label" for="newGrade">등급</label><select id="newGrade" class="field">${grades.map(g=>`<option value="${g}">${g}</option>`).join('')}</select></div></div><button class="btn primary wide mt12" data-add-member>＋ 길드원 추가</button></div>`;html+=`<div class="card"><h3>길드원 일괄 등록</h3><div class="hint">닉네임을 줄마다 입력하고 공통 등급을 선택해 주세요. 중복 이름은 건너뜁니다. <b>등록된 길드원과 비슷한 이름이 있으면 저장하기 전에 확인할 수 있어요.</b></div><textarea class="field mt12" id="bulkNames" placeholder="닉네임A&#10;닉네임B&#10;닉네임C"></textarea><div class="row mt8"><select id="bulkGrade" class="field grow" aria-label="일괄 등록 등급">${grades.map(g=>`<option value="${g}">${g}</option>`).join('')}</select><button class="btn primary" data-bulk-member>일괄 등록</button></div><button type="button" class="btn outline wide mt8" data-open-photo="members">📷 사진으로 일괄 등록 · 인식 위치 직접 조정</button></div>`;html+=`<div class="sectionHead mt16"><h2>등록된 길드원</h2><small>${state.members.length}명</small></div><div class="card">`;for(const g of grades){const people=sortedMembers().filter(m=>m.grade===g);if(!people.length)continue;html+=`<div class="between" style="margin:7px 1px 10px"><strong>${gradeBadge(g)} &nbsp; ${g}</strong><span class="muted small">${people.length}명</span></div><div class="listPlain">${people.map(m=>`<div class="manageRow"><span class="name">${esc(m.name)}</span><button class="btn tiny" data-edit-member="${esc(m.id)}">수정</button><button class="btn danger tiny" data-delete-member="${esc(m.id)}">삭제</button></div>`).join('')}</div><div class="divider"></div>`;}if(!state.members.length)html+=empty('아직 길드원이 없어요. 위에서 추가하세요.');html+=`</div>`;return html;}
+function manageWeeks(){const weeks=[...state.weeks].sort((a,b)=>b.createdAt-a.createdAt);let editing=editWeekId&&state.weeks.find(w=>w.id===editWeekId);let html=`<div class="card"><h3>${editing?'길드전 순위 수정':'새 주차 순위 등록'}</h3><div class="hint">닉네임과 점수만 저장합니다. 여러 장의 사진에서 같은 닉네임은 한 명으로 합쳐집니다. 비슷한 닉네임은 <b>확인창에서 추천 이름으로 바로 수정</b>하거나 최종 등록 시 한꺼번에 검토할 수 있어요.</div><label class="label mt16" for="weekLabel">주차 이름</label><input class="field" id="weekLabel" placeholder="예: 11월 2주차" value="${esc(editing?.label||'')}"><label class="label mt16" for="manualRanks">닉네임 / 점수 일괄 입력</label><textarea class="field" id="manualRanks" placeholder="탄이 43,200,000&#10;까악이 27,800,000&#10;금쪽이 18,500,000">${esc(editing?editing.entries.map(x=>`${x.name} ${fmt(x.score)}`).join('\n'):'')}</textarea><div class="menuHint mt8">각 줄: <b>닉네임 공백 점수</b> 또는 <b>닉네임,점수</b><br>맨 왼쪽 순위와 길드명은 입력하지 않아도 됩니다.</div><div class="divider"></div><label class="label">게임 순위 화면 사진으로 추가</label><label class="fileZone" for="rankPhotos"><div class="emoji">🖼️</div><strong>사진 여러 장 선택하기</strong><span class="fileHint">iPhone 사진 보관함 · PNG / JPG · 다중 선택</span><input id="rankPhotos" type="file" accept="image/*" multiple></label><div id="selectedFiles" class="fileList"></div><div class="row mt8"><button class="btn primary grow" data-extract-images ${ocrBusy?'disabled':''}>${ocrBusy?'인식 중...':'사진에서 이름·점수 추출'}</button><button class="btn outline" data-open-preview>입력 확인 · 등록</button></div><button type="button" class="btn outline wide mt8" data-open-photo="weeks">🎯 사진 인식 위치 직접 조정 · 여러 장 일괄 등록</button><div class="helpText">사진에서는 <b>상단 닉네임 + 우측 점수</b>만 인식하고 [HOXY]금쪽이세요? 등 길드명 줄은 제외하도록 처리합니다. 자동 인식은 오차가 있을 수 있으므로 확인 화면에서 수정 후 저장해 주세요. 사진 인식은 기기에서 처리하며 첫 실행에는 인터넷 연결이 필요합니다. 여러 장을 한 번에 선택할 수 있어요.</div><div class="status" id="ocrStatus" aria-live="polite"></div>${editing?`<button class="btn plain mt12 wide" data-cancel-edit-week>주차 수정 취소</button>`:''}</div>`;html+=`<div class="sectionHead mt16"><h2>저장된 주차</h2><small>최근 4주 자동 표시</small></div><div class="card">${weeks.length?weeks.map(w=>`<div class="weekItem"><div class="grow"><div class="title">${esc(w.label)}</div><div class="desc">${w.entries.length}명 기록 · ${new Date(w.createdAt).toLocaleDateString('ko-KR')}</div></div><button class="btn tiny" data-edit-week="${esc(w.id)}">수정</button><button class="btn danger tiny" data-delete-week="${esc(w.id)}">삭제</button></div>`).join(''):empty('아직 저장된 길드전 순위가 없어요.','📅')}</div>`;return html;}
+function manageBackup(){return `<div class="card"><h3>내 데이터 백업</h3><div class="hint">데이터는 현재 기기·브라우저에 저장됩니다. 사파리 데이터 삭제 또는 기기 변경에 대비해 정기적으로 백업해 주세요.</div><button class="btn primary wide mt16" data-export>⬇ JSON 파일로 백업하기</button></div><div class="card"><h3>다른 기기에 동일한 기본 데이터 넣기</h3><div class="hint">현재 길드원·순위·참여 기록을 웹앱 안에 기본값으로 저장한 HTML 파일을 생성합니다. 이 HTML을 다른 기기로 보내거나 사이트에 업로드하면 처음 이용하는 기기에 같은 초기 데이터가 표시됩니다. 이후의 수정 내용은 각 기기에 별도로 저장됩니다.</div><button class="btn primary wide mt16" data-export-html>⬇ 기본 데이터 포함 웹앱 만들기</button></div><div class="card"><h3>백업 파일 불러오기</h3><div class="hint">이전에 내보낸 JSON 파일로 길드원·주차·참여 기록을 모두 복원합니다. 기존 데이터는 덮어써집니다.</div><label class="btn outline mt12" style="display:block;text-align:center" for="importFile">⬆ JSON 백업 파일 선택</label><input type="file" id="importFile" accept=".json,application/json"></div><div class="card"><h3>관리 정보</h3><div class="hint">계정 동기화 서버가 없는 개인용 웹앱입니다. 사진 OCR은 기기에서 처리하지만 최초 OCR 라이브러리 다운로드에는 인터넷이 필요합니다.</div></div>`;}
+function refreshSelectedFiles(){const el=document.querySelector('#selectedFiles');if(el)el.textContent=selectedFiles.length?`${selectedFiles.length}장 선택: ${selectedFiles.map(f=>f.name).join(' · ')}`:'아직 선택된 사진이 없습니다.';}
+function showModal(html){document.querySelector('#modal-root').innerHTML=`<div class="modalBackdrop" id="backdrop"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;document.querySelector('#backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')closeModal()});}
+function closeModal(){document.querySelector('#modal-root').innerHTML='';}
+function memberModal(id){const m=state.members.find(x=>x.id===id);if(!m)return;showModal(`<h2>💗 길드원 수정</h2><label class="label" for="editName">닉네임</label><input id="editName" class="field" value="${esc(m.name)}"><label class="label mt16" for="editGrade">등급</label><select id="editGrade" class="field">${grades.map(g=>`<option value="${g}" ${m.grade===g?'selected':''}>${g}</option>`).join('')}</select><div class="modalBtns"><button class="btn danger" data-delete-member="${esc(id)}">길드원 삭제</button><button class="btn plain" data-close-modal>취소</button><button class="btn primary" data-save-member="${esc(id)}">변경 저장</button></div>`);}
+function addMember(name,grade){name=name.trim();if(!name){toast('닉네임을 입력해 주세요.');return false;}if(state.members.some(m=>norm(m.name)===norm(name))){toast('이미 등록된 닉네임이에요.');return false;}state.members.push({id:uid(),name,grade});save();return true;}
+function renameLinked(oldName,newName){for(const w of state.weeks)for(const e of w.entries)if(norm(e.name)===norm(oldName))e.name=newName;for(const k of Object.keys(eventsInfo))for(const e of state.events[k].items)if(norm(e.name)===norm(oldName))e.name=newName;}
+function parseManualRank(text){const out=[],issues=[];for(let line of text.split(/\r?\n/)){line=line.trim();if(!line)continue;if(/^\[HOXY\]/i.test(line))continue;const match=line.match(/^(.*?)(?:\s*[,|/\t]\s*|\s+)([\d,\s]{5,})\s*(?:점)?$/);let name,score;if(match){name=match[1].trim();score=Number(match[2].replace(/[^0-9]/g,''));}else{const m=line.match(/^(.*?)\s+(\d[\d,]*)\s*점?$/);if(m){name=m[1].trim();score=Number(m[2].replaceAll(',',''));}}if(name&&Number.isFinite(score)&&score>=0&&name.length<80){name=name.replace(/^\d{1,3}[.\s]+(?=\D)/,'').trim();if(name)out.push({name,score,source:'직접 입력'});else issues.push(line);}else issues.push(line);}return {rows:out,issues};}
+function dedupeRows(rows){const map=new Map();let duplicates=0;for(const r of rows){if(!r.name||!Number.isFinite(Number(r.score))||Number(r.score)<0)continue;const key=norm(r.name);if(map.has(key)){duplicates++;const old=map.get(key);if(Number(r.score)>Number(old.score))map.set(key,{...r,score:Number(r.score)});}else map.set(key,{...r,score:Number(r.score)});}return {rows:[...map.values()],duplicates};}
+function previewModal(){const manual=document.querySelector('#manualRanks')?.value||'';let parsed=parseManualRank(manual),combined=dedupeRows([...preview,...parsed.rows]);let rows=combined.rows.sort((a,b)=>b.score-a.score);const weekLabel=document.querySelector('#weekLabel')?.value||'';showModal(`<h2>✅ 최종 등록 전 확인</h2><p class="hint">사진에서 추출한 항목과 직접 입력한 항목을 합쳤어요. 닉네임과 점수를 수정한 뒤 저장해 주세요.</p><label class="label" for="previewWeekName">주차</label><input id="previewWeekName" class="field" value="${esc(weekLabel)}" placeholder="예: 11월 2주차"><datalist id="knownMembers">${state.members.map(m=>`<option value="${esc(m.name)}"></option>`).join('')}</datalist><div class="previewTop mt12"><span class="chip">항목 <b id="previewCount">${rows.length}</b>명</span><span class="chip">중복 통합 ${combined.duplicates}건</span>${parsed.issues.length?`<span class="chip" style="color:#d76a47">미해석 ${parsed.issues.length}줄</span>`:''}</div>${parsed.issues.length?`<div class="notice warn">확인 필요: ${esc(parsed.issues.slice(0,3).join(' / '))}${parsed.issues.length>3?' 외':''}</div>`:''}<div style="max-height:48dvh;overflow:auto;border:1px solid #f2eff8;border-radius:12px"><table class="previewTable"><thead><tr><th style="width:46%">닉네임</th><th>길드전 점수</th><th style="width:32px"></th></tr></thead><tbody id="previewBody">${rows.map((r,i)=>previewRowHTML(r,i)).join('')}</tbody></table></div><div class="reviewCallout">🔎 닉네임이 비슷하면 해당 행 아래에 <b>기존 길드원으로 변경</b> 버튼이 표시됩니다. 한꺼번에 검토할 수도 있어요.</div><div class="row mt12"><button class="btn outline grow" id="previewAdd">＋ 행 추가</button><button class="btn pink" id="previewDedup">중복 합치기</button></div><button type="button" class="btn outline wide mt8" id="reviewRankNames">🔎 유사 닉네임 한꺼번에 확인 · 변경</button><div class="modalBtns"><button class="btn plain" data-close-modal>취소</button><button class="btn primary" id="commitWeek">${editWeekId?'주차 수정 저장':'주차 최종 등록'}</button></div>`);const body=document.querySelector('#previewBody');body.addEventListener('click',e=>{
+  const del=e.target.closest('[data-remove-preview]');if(del){del.closest('tr').remove();updatePreviewCount();return;}
+  const choose=e.target.closest('[data-choose-rank-name]');if(choose){const m=state.members.find(x=>x.id===choose.dataset.chooseRankName);if(m){const row=choose.closest('tr');row.querySelector('.pName').value=m.name;updateRankNameHint(row);toast(m.name+' (으)로 변경했어요.');}}
+});
+body.addEventListener('input',e=>{if(e.target.matches('.pName'))updateRankNameHint(e.target.closest('tr'));});document.querySelector('#previewAdd').onclick=()=>{body.insertAdjacentHTML('beforeend',previewRowHTML({name:'',score:''},Date.now()));updatePreviewCount()};document.querySelector('#previewDedup').onclick=()=>{let res=dedupeRows(readPreview());body.innerHTML=res.rows.map((r,i)=>previewRowHTML(r,i)).join('');updatePreviewCount();toast(`중복 ${res.duplicates}건 정리했어요.`);};document.querySelector('#commitWeek').onclick=commitWeek;document.querySelector('#reviewRankNames').onclick=reviewRankNames;}
+function rankNameHintHTML(name){
+  const match=state.members.find(m=>norm(m.name)===norm(name));
+  if(match)return `<span class="rankHintText ok">✓ 길드원 일치</span>`;
+  if(!name.trim())return `<span class="rankHintText">닉네임을 입력해 주세요.</span>`;
+  const found=nicknameSuggestions(name);
+  if(!found.length)return `<span class="rankHintText">! 미등록 닉네임 · 직접 수정 가능</span>`;
+  return `<span class="rankHintText">비슷한 이름:</span>${found.map(x=>`<button type="button" class="rankSuggestBtn" data-choose-rank-name="${esc(x.member.id)}">${esc(x.member.name)}로 변경</button>`).join('')}`;
+}
+function previewRowHTML(row,i){return `<tr><td><input aria-label="닉네임" class="pName" value="${esc(row.name)}" placeholder="닉네임" list="knownMembers" autocomplete="off"><div class="rankNameHints">${rankNameHintHTML(row.name)}</div></td><td><input class="pScore" aria-label="길드전 점수" type="text" inputmode="numeric" value="${esc(row.score)}" placeholder="점수"></td><td><button type="button" class="removeRow" data-remove-preview aria-label="행 삭제">✕</button></td></tr>`;}
+function updateRankNameHint(row){if(!row)return;row.querySelector('.rankNameHints').innerHTML=rankNameHintHTML(row.querySelector('.pName').value);}
+function applyRankNameReview(updated){
+  const rows=[...document.querySelectorAll('#previewBody tr')];
+  rows.forEach((tr,i)=>{if(!updated[i])return;tr.querySelector('.pName').value=updated[i].name;updateRankNameHint(tr)});
+  toast('선택한 닉네임을 반영했어요. 최종 등록 버튼을 눌러 저장하세요.');
+}
+function reviewRankNames(){
+  const rows=readPreview(),count=new Set(rows.filter(r=>nicknameSuggestions(r.name).length).map(r=>norm(r.name))).size;
+  if(!count){toast('검토가 필요한 유사 닉네임이 없어요.');return;}
+  withNicknameReview(rows,updated=>applyRankNameReview(updated),'길드전 점수 닉네임 검토');
+}
+function updatePreviewCount(){const el=document.querySelector('#previewCount');if(el)el.textContent=document.querySelectorAll('#previewBody tr').length;}
+function readPreview(){return [...document.querySelectorAll('#previewBody tr')].map(row=>{const raw=row.querySelector('.pScore').value.replace(/[^\d]/g,'');return {name:row.querySelector('.pName').value.trim(),score:raw!==''?Number(raw):NaN};});}
+function commitWeek(){const label=document.querySelector('#previewWeekName').value.trim();if(!label){toast('주차 이름을 입력해 주세요.');return;}const invalid=readPreview().filter(x=>!x.name||!Number.isFinite(x.score)||x.score<0);if(invalid.length){toast('빈 닉네임이나 잘못된 점수를 확인해 주세요.');return;}const raw=readPreview();if(!raw.length){toast('최소 한 명 이상의 이름과 점수가 필요해요.');return;}withNicknameReview(raw,updated=>finishWeek(label,updated),"길드전 순위 저장");}
+function finishWeek(label,raw){const {rows,duplicates}=dedupeRows(raw);const exists=state.weeks.find(w=>norm(w.label)===norm(label)&&w.id!==editWeekId);if(exists&&!confirm(`이미 '${label}' 주차가 있습니다. 기존 기록을 새 내용으로 덮어쓸까요?`))return;let createdAt=Date.now();if(exists)state.weeks=state.weeks.filter(w=>w.id!==exists.id);if(editWeekId){const editing=state.weeks.find(w=>w.id===editWeekId);if(editing){editing.entries=rows;editing.label=label;createdAt=editing.createdAt;}else state.weeks.push({id:uid(),label,createdAt,entries:rows});}else state.weeks.push({id:uid(),label,createdAt,entries:rows});save();editWeekId=null;preview=[];selectedFiles=[];closeModal();renderManage();toast(`${label} · ${rows.length}명 저장! ${duplicates?`중복 ${duplicates}명 정리`:''}`);}
+function status(msg){let e=document.querySelector('#ocrStatus');if(e)e.textContent=msg;}
+async function loadOCR(){if(window.Tesseract?.createWorker)return;await new Promise((resolve,reject)=>{let sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';sc.onload=resolve;sc.onerror=()=>reject(Error('OCR 라이브러리를 내려받지 못했어요. 인터넷 연결을 확인해 주세요.'));document.head.appendChild(sc);});}
+function readLines(data){const out=[];const blocks=data?.blocks||[];function walk(node){if(!node||typeof node!=='object')return;if(Array.isArray(node)){node.forEach(walk);return;}if(node.lines){walk(node.lines);return;}if(node.paragraphs){walk(node.paragraphs);return;}if(node.blocks){walk(node.blocks);return;}if(node.bbox&&typeof node.text==='string'){out.push({text:node.text.trim(),y:(node.bbox.y0+node.bbox.y1)/2,x:(node.bbox.x0+node.bbox.x1)/2});return;}}walk(blocks);if(!out.length&&data?.text){let lines=data.text.split('\n').filter(x=>x.trim());return lines.map((x,i)=>({text:x.trim(),y:i*34,x:0,unlocated:true}));}return out.sort((a,b)=>a.y-b.y);}
+function cleanName(s){return String(s||'').replace(/[|＿_]{3,}/g,' ').replace(/^[①②③④⑤⑥⑦⑧⑨⑩\s]+/,'').replace(/^\s*\d{1,3}[.\s]+(?=\D)/,'').replace(/[\s\-—•·]{2,}/g,' ').replace(/[|\[\]]+$/,'').trim();}
+function isGuildLine(s){let t=norm(s);return !t||/^\[?hoxy\]?/.test(t)||/금쪽이세요\??/.test(t)||/^(길드|서버|점수|전투|순위|개인|연맹|길드전|길드원|랭킹|랭크)/.test(t)||/^[\d.,\s]+$/.test(t)||t.length>55;}
+function numericScore(s){const str=String(s||'').replace(/[Oo]/g,'0').replace(/[^0-9,]/g,'');const digits=str.replaceAll(',','');if(digits.length<5||digits.length>13)return null;const n=Number(digits);return Number.isSafeInteger(n)?n:null;}
+async function imageCanvas(file){const url=URL.createObjectURL(file);try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});const max=2100,scale=Math.min(2.2,max/Math.max(img.naturalWidth,img.naturalHeight));let canvas=document.createElement('canvas');canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,canvas.width,canvas.height);return canvas;}finally{URL.revokeObjectURL(url);}}
+function cropCanvas(source,start,end){const c=document.createElement('canvas');c.width=Math.round(source.width*(end-start));c.height=source.height;c.getContext('2d',{willReadFrequently:true}).drawImage(source,-Math.round(source.width*start),0);return c;}
+async function parseImage(worker,file,progress){const canvas=await imageCanvas(file); // Preserve row coordinates across column crops.
+const nameCrop=cropCanvas(canvas,0,.66),scoreCrop=cropCanvas(canvas,.61,1);progress('닉네임 문자 인식 중');await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});const left=await worker.recognize(nameCrop,{}, {blocks:true});progress('오른쪽 점수 인식 중');const right=await worker.recognize(scoreCrop,{}, {blocks:true});let nameLines=readLines(left.data).map(x=>({...x,name:cleanName(x.text)})).filter(x=>x.name&&!isGuildLine(x.name));let scoreLines=readLines(right.data).map(x=>({...x,score:numericScore(x.text)})).filter(x=>x.score!==null);
+// Some versions put scores in the text output even if block segmentation misses them.
+if(!scoreLines.length){scoreLines=(right.data.text||'').split('\n').map((t,i)=>({text:t,y:i*40,score:numericScore(t)})).filter(x=>x.score!==null);}
+let rows=[];for(let i=0;i<scoreLines.length;i++){const s=scoreLines[i];const prev=i?scoreLines[i-1].y:-Infinity,next=i<scoreLines.length-1?scoreLines[i+1].y:Infinity;let top=(s.y+prev)/2,bottom=(s.y+next)/2;let candidates=nameLines.filter(n=>n.y>top&&n.y<bottom);if(!candidates.length)candidates=nameLines.filter(n=>Math.abs(n.y-s.y)<Math.max(42,canvas.height/25));if(!candidates.length)continue;let ahead=candidates.filter(n=>n.y<=s.y+12);let n=(ahead.length?ahead:candidates).sort((a,b)=>Math.abs(a.y-(s.y-12))-Math.abs(b.y-(s.y-12)))[0];rows.push({name:n.name,score:s.score,source:file.name});}
+// Fallback for screenshots where text ordering is recognized but bounding boxes are not.
+if(!rows.length){const names=(left.data.text||'').split(/\r?\n/).map(cleanName).filter(x=>!isGuildLine(x));const scores=(right.data.text||'').split(/\r?\n/).map(numericScore).filter(x=>x!==null);rows=names.slice(0,scores.length).map((n,i)=>({name:n,score:scores[i],source:file.name}));}
+return dedupeRows(rows).rows;}
+async function extractImages(){if(ocrBusy)return;if(!selectedFiles.length){toast('먼저 사진을 선택해 주세요.');return;}ocrBusy=true;const btn=document.querySelector('[data-extract-images]');if(btn){btn.disabled=true;btn.textContent='사진 인식 중...';}let worker;try{status('문자 인식 엔진을 준비하고 있어요. 첫 실행 시 다운로드가 필요할 수 있어요.');await loadOCR();worker=await window.Tesseract.createWorker(['kor','eng'],1,{logger:m=>{if(m.status==='recognizing text')status(`문자 인식 ${Math.round((m.progress||0)*100)}%`);}});let found=[],failed=[];for(let i=0;i<selectedFiles.length;i++){const f=selectedFiles[i];status(`${i+1}/${selectedFiles.length}장 · ${f.name} 분석 중`);try{const rows=await parseImage(worker,f,t=>status(`${i+1}/${selectedFiles.length}장 · ${t}`));found.push(...rows);}catch(e){console.error(e);failed.push(f.name);}}preview=dedupeRows([...preview,...found]).rows;status(`완료! 새로 인식 ${found.length}건, 총 ${preview.length}건${failed.length?` · 오류 사진 ${failed.length}장`:''}. ‘입력 확인 · 등록’에서 내용을 확인하세요.`);if(!found.length)toast('자동 추출 결과가 없어요. 직접 입력하거나 다른 사진으로 다시 시도해 주세요.');else {toast(`사진에서 ${found.length}건 추출! 확인 화면에서 검수해 주세요.`);previewModal();} }catch(e){console.error(e);status('인식 실패: '+e.message);toast('사진 인식에 실패했습니다. 인터넷 연결을 확인해 주세요.');}finally{if(worker)await worker.terminate().catch(()=>{});ocrBusy=false;const button=document.querySelector('[data-extract-images]');if(button){button.disabled=false;button.textContent='사진에서 이름·점수 추출';}}}
+function exportData(){const json=JSON.stringify({version:1,exportedAt:new Date().toISOString(),...state},null,2);const blob=new Blob([json],{type:'application/json'});let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=`HOXY_길드원_백업_${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('백업 파일을 저장했어요.');}
+ function saveBlob(blob,name){const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+ function exportPortableHTML(){try{const doc=document.documentElement.cloneNode(true);const seedNode=doc.querySelector('#hoxy-default-data');if(!seedNode)throw Error('기본 데이터 영역 없음');seedNode.textContent=JSON.stringify(state).replace(/</g,'\\u003c');const modal=doc.querySelector('#modal-root');if(modal)modal.innerHTML='';const filename='HOXY_길드원_관리_기본데이터포함.html';saveBlob(new Blob(['<!DOCTYPE html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}),filename);toast('기본 데이터 포함 HTML을 생성했어요.');}catch(e){console.error(e);toast('HTML 생성에 실패했습니다.');}}
+
+async function importData(file){if(!file)return;try{const txt=await file.text(),data=JSON.parse(txt);if(!Array.isArray(data.members)||!Array.isArray(data.weeks)){toast('올바른 HOXY 백업 파일이 아니에요.');return;}if(!confirm(`백업 파일을 불러오면 현재 길드원 ${state.members.length}명과 순위 기록 ${state.weeks.length}주가 모두 바뀝니다. 진행할까요?`))return;state=sanitizeState(data);save();toast('백업을 불러왔어요.');render();}catch(e){console.error(e);toast('백업 파일을 읽지 못했어요.');}}
+
+// ---------- Adjustable multi-photo batch importer (shared by all bulk-entry screens) ----------
+const PHOTO_KEY='HOXY_PHOTO_CROP_V1';
+const PHOTO_FIELDS={rank:{label:'순위',color:'#f1a54f'},nickname:{label:'닉네임',color:'#8a73ec'},guild:{label:'길드명',color:'#31b5a5'},score:{label:'점수/난이도',color:'#ea78a8'}};
+const DEFAULT_PHOTO_CROP={rank:{x:[.06,.19],y:[.15,.86]},nickname:{x:[.338,.767],y:[.07,.445]},guild:{x:[.338,.767],y:[.43,.835]},score:{x:[.757,.967],y:[.19,.80]}};
+const photoClone=x=>JSON.parse(JSON.stringify(x));
+let photoTemplate={crop:photoClone(DEFAULT_PHOTO_CROP),rowLayout:null};
+try{const saved=JSON.parse(localStorage.getItem(PHOTO_KEY)||'null');if(saved?.crop){for(const key of Object.keys(PHOTO_FIELDS)){if(photoValidCrop(saved.crop[key]))photoTemplate.crop[key]=photoClone(saved.crop[key]);}}if(photoValidRows(saved?.rowLayout))photoTemplate.rowLayout=photoClone(saved.rowLayout);}catch(e){}
+let photoTask=null;
+function photoValidCrop(c){return !!c&&Array.isArray(c.x)&&Array.isArray(c.y)&&[...c.x,...c.y].length===4&&[...c.x,...c.y].every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&c.x[1]-c.x[0]>=.03&&c.y[1]-c.y[0]>=.06;}
+function photoValidRows(x){return !!x&&['top','height','step','count'].every(k=>Number.isFinite(x[k]))&&x.top>=0&&x.top<=1&&x.height>0&&x.height<=1&&x.step>0&&x.step<=1&&x.count>=1&&x.count<=80;}
+function photoSaveTemplate(){try{localStorage.setItem(PHOTO_KEY,JSON.stringify(photoTemplate));}catch(e){console.warn('photo settings not saved',e);}}
+function photoMedian(arr){const a=[...arr].sort((a,b)=>a-b);return a.length?a[Math.floor(a.length/2)]:0;}
+function photoDetectRows(img){
+  const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,640/w),cw=Math.round(w*s),ch=Math.round(h*s),cv=document.createElement('canvas');
+  cv.width=cw;cv.height=ch;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,cw,ch);
+  const pix=ctx.getImageData(0,0,cw,ch).data,options=[];
+  for(const position of [.75,.94,.05,.70]){
+    const x=Math.max(0,Math.min(cw-1,Math.round(cw*position)));let runs=[],st=-1;
+    for(let y=0;y<=ch;y++){
+      let inRow=false;
+      if(y<ch){const j=(y*cw+x)*4,r=pix[j],g=pix[j+1],b=pix[j+2];inRow=r>200&&g>207&&b>220&&b-r>10;}
+      if(inRow&&st<0)st=y;
+      if(!inRow&&st>=0){const len=y-st;if(len>=cw*.065&&len<=cw*.27)runs.push({top:st,len});st=-1;}
+    }
+    let good=runs, med=photoMedian(good.map(r=>r.len));good=good.filter(r=>r.len>=med*.64);
+    let distances=good.slice(1).map((r,i)=>r.top-good[i].top),step=photoMedian(distances);
+    let spacing=distances.length?distances.filter(x=>x>=step*.79&&x<=step*1.21).length/distances.length:0;
+    options.push({good,score:good.length*10+spacing*12+(position===.75?3:0)});
+  }
+  options.sort((a,b)=>b.score-a.score);
+  let items=options[0]?.good||[];
+  if(items.length){const rows=items.map(r=>({top:Math.max(0,Math.round(r.top/s)-5),height:Math.min(h,Math.round(r.len/s)+9)}));const med=photoMedian(rows.map(r=>r.height));return rows.filter(r=>r.height>=med*.64&&r.top<h).map(r=>({...r,height:Math.min(r.height,h-r.top)}));}
+  return []; // Manual row position controls remain available for arbitrary screenshot designs.
+}
+function photoRowsFromTemplate(height,config){const a=[];for(let i=0;i<config.count;i++){const top=Math.max(0,Math.round((config.top+config.step*i)*height));if(top>=height)break;a.push({top,height:Math.min(Math.round(config.height*height),height-top)});}return a;}
+function photoCurrent(){return photoTask?.files[photoTask.index]||null;}
+function photoRoot(){return document.querySelector('#photo-root');}
+function photoElement(id){return photoRoot()?.querySelector('#'+id);}
+function photoFileInfo(){const file=photoCurrent();const total=photoTask?.files.length||0;return `<span class="chip">${file?`${photoTask.index+1} / ${total}장 · ${file.rows.length}행`:'사진 없음'}</span>`;}
+function openPhotoEditor(target){
+  if(!['members','weeks','elixir','plague','canyon'].includes(target))return;
+  if(photoTask)photoClose();
+  photoTask={target,files:[],index:0,active:'nickname',results:[],busy:false};
+  const place=target==='members'?'길드원 일괄 등록':target==='weeks'?'길드전 점수':eventsInfo[target].label;
+  photoRoot().innerHTML=`<div class="photoBackdrop"><div class="photoModal" role="dialog" aria-modal="true" aria-label="사진 일괄 등록"><div class="between"><h2>📸 ${esc(place)} · 사진 인식</h2><button type="button" class="btn plain tiny" id="photoClose">닫기 ✕</button></div>
+   <p class="photoHelp">사진 속 첫 번째 줄의 <b>색깔 칸을 드래그</b>해 움직이고 모서리로 크기를 변경해 주세요. <b>모든 행과 모든 사진에 동일한 위치</b>가 적용되고 자동 저장됩니다.</p>
+   <label for="photoPicker" class="btn primary wide">＋ 사진 여러 장 선택하기</label><input type="file" id="photoPicker" accept="image/*" multiple>
+   <div class="photoFileList" id="photoFileList"></div>
+   <div class="photoPicture" id="photoPicture" style="display:none"><img id="photoPreview" alt="텍스트 영역 편집용 스크린샷"><div class="photoOverlay" id="photoOverlay"></div></div>
+   <div class="photoFieldButtons" id="photoFieldButtons"></div>
+   <div class="photoControls"><label>가로 시작 %<input type="number" data-photo-crop="x0" min="0" max="100" step=".5"></label><label>가로 끝 %<input type="number" data-photo-crop="x1" min="0" max="100" step=".5"></label><label>세로 시작 %<input type="number" data-photo-crop="y0" min="0" max="100" step=".5"></label><label>세로 끝 %<input type="number" data-photo-crop="y1" min="0" max="100" step=".5"></label></div>
+   <div class="photoExtraActions"><button class="btn tiny outline" data-photo-nudge="-1,0">← 이동</button><button class="btn tiny outline" data-photo-nudge="0,-1">↑ 이동</button><button class="btn tiny outline" data-photo-nudge="0,1">↓ 이동</button><button class="btn tiny outline" data-photo-nudge="1,0">→ 이동</button><button class="btn tiny danger" id="photoResetField">칸 초기화</button></div>
+   <details class="mt12"><summary class="small" style="font-weight:800;color:#6554aa">⚙ 행 위치를 조정할까요? (자동 감지 수정)</summary>
+   <div class="photoRowControls"><label>첫 행 위쪽 px<input id="photoRowTop" type="number" min="0"></label><label>행 높이 px<input id="photoRowHeight" type="number" min="1"></label><label>행 간격 px<input id="photoRowStep" type="number" min="1"></label><label>행 개수<input id="photoRowCount" type="number" min="1" max="80"></label></div>
+   <div class="photoExtraActions"><button class="btn tiny outline" id="photoApplyCurrent">현재 사진 적용</button><button class="btn tiny primary" id="photoApplyAll">모든 사진 적용</button><button class="btn tiny plain" id="photoAutoRows">전체 자동 재탐색</button></div></details>
+   <div class="photoExtraActions"><button class="btn tiny outline" id="photoExportCrop">위치 설정 파일 저장</button><label class="btn tiny outline" for="photoImportCrop">위치 설정 파일 불러오기</label><input type="file" id="photoImportCrop" accept="application/json,.json"></div>
+   <div class="divider"></div><button type="button" class="btn primary wide" id="photoRun">✨ 모든 사진 자동 텍스트 추출</button><div class="status" id="photoStatus">사진을 추가하면 자동으로 행을 찾아요. 첫 OCR 실행은 인터넷이 필요할 수 있어요.</div>
+   <section id="photoResults" style="display:none"><div class="divider"></div><div class="sectionHead"><h2>추출 결과 직접 확인</h2><small id="photoResultCount"></small></div><p class="photoHelp">닉네임·숫자를 확인하고 수정해 주세요. 입력 버튼을 눌러도 바로 저장되는 것이 아니며, 원래 입력창에서 최종 등록합니다.</p><div class="photoResultRows" id="photoResultRows"></div><button type="button" class="btn outline wide mt8" id="photoApplyResult">✅ 검토한 내용을 입력창에 반영</button></section>
+   <p class="photoHelp mt12">사진은 기기에서 처리하고 서버로 업로드하지 않습니다. 인식 결과는 오타가 있을 수 있으니 수정 후 등록하세요.</p></div></div>`;
+  const root=photoRoot();
+  root.querySelector('#photoClose').onclick=photoClose;
+  root.querySelector('#photoPicker').onchange=e=>{photoAddFiles(e.target.files);e.target.value='';};
+  root.querySelector('#photoRun').onclick=photoOCR;
+  root.querySelector('#photoResetField').onclick=()=>{photoTemplate.crop[photoTask.active]=photoClone(DEFAULT_PHOTO_CROP[photoTask.active]);photoSaveTemplate();photoDraw();};
+  root.querySelectorAll('[data-photo-crop]').forEach(inp=>inp.onchange=()=>{
+    const c=photoClone(photoTemplate.crop[photoTask.active]);const v=Number(inp.value)/100,key=inp.dataset.photoCrop;
+    if(key==='x0')c.x[0]=v;if(key==='x1')c.x[1]=v;if(key==='y0')c.y[0]=v;if(key==='y1')c.y[1]=v;
+    if(!photoValidCrop(c)){toast('범위는 0~100%이며, 시작은 끝보다 작아야 해요.');photoDraw();return;}photoTemplate.crop[photoTask.active]=c;photoSaveTemplate();photoDraw();
+  });
+  root.querySelectorAll('[data-photo-nudge]').forEach(btn=>btn.onclick=()=>{
+    const [dx,dy]=btn.dataset.photoNudge.split(',').map(Number);const c=photoClone(photoTemplate.crop[photoTask.active]);
+    c.x=c.x.map(v=>v+dx/100);c.y=c.y.map(v=>v+dy/100);
+    if(!photoValidCrop(c)){toast('사진 경계를 넘길 수 없어요.');return;}photoTemplate.crop[photoTask.active]=c;photoSaveTemplate();photoDraw();
+  });
+  root.querySelector('#photoApplyCurrent').onclick=()=>photoApplyRows(false);
+  root.querySelector('#photoApplyAll').onclick=()=>photoApplyRows(true);
+  root.querySelector('#photoAutoRows').onclick=()=>{photoTemplate.rowLayout=null;photoTask.files.forEach(f=>{f.rows=photoDetectRows(f.img);});photoSaveTemplate();photoDraw();toast('모든 사진의 행을 자동 재탐색했어요.');};
+  root.querySelector('#photoExportCrop').onclick=()=>saveBlob(new Blob([JSON.stringify({version:2,...photoTemplate},null,2)],{type:'application/json'}),'HOXY_사진_인식위치설정.json');
+  root.querySelector('#photoImportCrop').onchange=async e=>{
+    const file=e.target.files?.[0];e.target.value='';if(!file)return;
+    try{const value=JSON.parse(await file.text());if(!value.crop||!Object.keys(PHOTO_FIELDS).every(k=>photoValidCrop(value.crop[k])))throw Error('위치 설정 파일이 올바르지 않아요.');
+    photoTemplate.crop=photoClone(value.crop);photoTemplate.rowLayout=photoValidRows(value.rowLayout)?photoClone(value.rowLayout):null;
+    photoTask.files.forEach(f=>{f.rows=photoTemplate.rowLayout?photoRowsFromTemplate(f.height,photoTemplate.rowLayout):photoDetectRows(f.img)});photoSaveTemplate();photoDraw();toast('인식 위치 설정을 적용했어요.');
+    }catch(err){toast(err.message||'설정 파일을 읽지 못했어요.');}
+  };
+  root.querySelector('#photoApplyResult').onclick=photoApplyResults;
+  photoDraw();
+}
+function photoClose(){if(photoTask?.busy){toast('사진 인식 중에는 닫을 수 없어요.');return;}if(photoTask){for(const f of photoTask.files)URL.revokeObjectURL(f.url);}photoTask=null;photoRoot().replaceChildren();}
+async function photoAddFiles(list){if(!photoTask||photoTask.busy)return;const files=[...list].filter(f=>f.type.startsWith('image/')||/\.(heic|heif|png|jpe?g|webp)$/i.test(f.name));let added=0;
+  for(const file of files){const url=URL.createObjectURL(file),img=new Image();try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});
+    const rows=photoTemplate.rowLayout?photoRowsFromTemplate(img.naturalHeight,photoTemplate.rowLayout):photoDetectRows(img);
+    photoTask.files.push({file,url,img,width:img.naturalWidth,height:img.naturalHeight,rows});added++;
+  }catch(e){URL.revokeObjectURL(url);toast(file.name+' 파일을 열지 못했습니다.');}}
+  if(added)photoTask.index=photoTask.files.length-added;
+  photoDraw();
+}
+function photoDraw(){if(!photoTask)return;const root=photoRoot(),file=photoCurrent(),picker=root.querySelector('#photoFileList'),stage=root.querySelector('#photoPicture'),overlay=root.querySelector('#photoOverlay');
+  picker.replaceChildren();photoTask.files.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className=i===photoTask.index?'on':'';b.textContent=`${i+1}. ${f.file.name} (${f.rows.length}행)`;b.onclick=()=>{photoTask.index=i;photoDraw();};picker.append(b);});
+  stage.style.display=file?'block':'none';overlay.replaceChildren();
+  if(file){root.querySelector('#photoPreview').src=file.url;
+    file.rows.forEach((row,i)=>{
+      const line=document.createElement('div');line.className='photoRow';line.style.top=(row.top/file.height*100)+'%';line.style.height=(row.height/file.height*100)+'%';overlay.append(line);
+      for(const [k,f] of Object.entries(PHOTO_FIELDS)){
+        const c=photoTemplate.crop[k],el=document.createElement('div');el.className='photoRegion'+(i===0?' first':'')+(k===photoTask.active?' selected':'');el.dataset.field=k;el.style.setProperty('--region-color',f.color);
+        el.style.left=(c.x[0]*100)+'%';el.style.width=((c.x[1]-c.x[0])*100)+'%';el.style.top=((row.top+row.height*c.y[0])/file.height*100)+'%';el.style.height=(row.height*(c.y[1]-c.y[0])/file.height*100)+'%';
+        if(i===0){const tag=document.createElement('span');tag.className='photoTag';tag.textContent=f.label;el.append(tag);for(const kind of ['tl','br']){const h=document.createElement('span');h.className='photoHandle '+kind;h.onpointerdown=e=>{e.stopPropagation();photoDragCrop(e,k,kind);};el.append(h);}el.onpointerdown=e=>{if(e.target.classList.contains('photoHandle'))return;photoDragCrop(e,k,'move');};}overlay.append(el);
+      }
+    });
+    const top=Math.min(...file.rows.map(r=>r.top)),height=photoMedian(file.rows.map(r=>r.height)),step=photoMedian(file.rows.slice(1).map((r,i)=>r.top-file.rows[i].top))||height;
+    if(file.rows.length){for(const [id,val] of [['photoRowTop',top],['photoRowHeight',height],['photoRowStep',step],['photoRowCount',file.rows.length]]){const inp=photoElement(id);if(document.activeElement!==inp)inp.value=Math.round(val);}}
+  }
+  const fb=root.querySelector('#photoFieldButtons');fb.replaceChildren();for(const [k,field] of Object.entries(PHOTO_FIELDS)){const button=document.createElement('button');button.type='button';button.className=photoTask.active===k?'on':'';button.textContent=field.label;button.onclick=()=>{photoTask.active=k;photoDraw();};fb.append(button);}
+  const crop=photoTemplate.crop[photoTask.active];for(const [k,val] of Object.entries({x0:crop.x[0],x1:crop.x[1],y0:crop.y[0],y1:crop.y[1]})){const inp=root.querySelector(`[data-photo-crop="${k}"]`);if(document.activeElement!==inp)inp.value=Number((val*100).toFixed(2));}
+  photoElement('photoStatus').textContent=file?`선택: ${file.file.name} · ${file.rows.length}개 행. 첫 행의 칸을 조정한 뒤 자동 추출을 누르세요.`:'사진을 여러 장 선택해 주세요.';
+}
+function photoDragCrop(event,key,mode){const file=photoCurrent(),row=file?.rows[0],img=photoElement('photoPreview');if(!file||!row||!img)return;
+  event.preventDefault();event.stopPropagation();if(photoTask.active!==key){photoTask.active=key;photoRoot().querySelectorAll('.photoRegion').forEach(n=>n.classList.toggle('selected',n.dataset.field===key));photoRoot().querySelectorAll('#photoFieldButtons button').forEach((n,i)=>n.classList.toggle('on',Object.keys(PHOTO_FIELDS)[i]===key));}
+  const rect=img.getBoundingClientRect(),rowHeight=row.height/file.height*rect.height,base=photoClone(photoTemplate.crop[key]),startX=event.clientX,startY=event.clientY,node=event.currentTarget;
+  if(rect.width<1||rowHeight<1)return;node.setPointerCapture?.(event.pointerId);
+  const move=e=>{if(e.pointerId!==event.pointerId)return;const dx=(e.clientX-startX)/rect.width,dy=(e.clientY-startY)/rowHeight,c=photoClone(base);
+    if(mode==='move'){const w=base.x[1]-base.x[0],h=base.y[1]-base.y[0];c.x[0]=Math.max(0,Math.min(1-w,base.x[0]+dx));c.x[1]=c.x[0]+w;c.y[0]=Math.max(0,Math.min(1-h,base.y[0]+dy));c.y[1]=c.y[0]+h;}
+    else if(mode==='tl'){c.x[0]=Math.max(0,Math.min(base.x[1]-.03,base.x[0]+dx));c.y[0]=Math.max(0,Math.min(base.y[1]-.06,base.y[0]+dy));}
+    else{c.x[1]=Math.min(1,Math.max(base.x[0]+.03,base.x[1]+dx));c.y[1]=Math.min(1,Math.max(base.y[0]+.06,base.y[1]+dy));}
+    if(photoValidCrop(c)){photoTemplate.crop[key]=c;photoSaveTemplate();photoRefreshGeometry();}
+  };
+  const stop=e=>{if(e.pointerId!==event.pointerId)return;node.removeEventListener('pointermove',move);node.removeEventListener('pointerup',stop);node.removeEventListener('pointercancel',stop);photoDraw();};
+  node.addEventListener('pointermove',move);node.addEventListener('pointerup',stop);node.addEventListener('pointercancel',stop);
+}
+function photoRefreshGeometry(){const file=photoCurrent();if(!file)return;const nodes=photoRoot().querySelectorAll('.photoRegion');let i=0;for(const row of file.rows){for(const k of Object.keys(PHOTO_FIELDS)){const el=nodes[i++];if(!el)continue;const c=photoTemplate.crop[k];el.style.left=(c.x[0]*100)+'%';el.style.width=((c.x[1]-c.x[0])*100)+'%';el.style.top=((row.top+row.height*c.y[0])/file.height*100)+'%';el.style.height=(row.height*(c.y[1]-c.y[0])/file.height*100)+'%';}}const c=photoTemplate.crop[photoTask.active];for(const [k,val] of Object.entries({x0:c.x[0],x1:c.x[1],y0:c.y[0],y1:c.y[1]})){const input=photoRoot().querySelector(`[data-photo-crop="${k}"]`);if(document.activeElement!==input)input.value=Number((val*100).toFixed(2));}}
+function photoApplyRows(all){const file=photoCurrent();if(!file){toast('사진을 먼저 추가해 주세요.');return;}const vals=['photoRowTop','photoRowHeight','photoRowStep','photoRowCount'].map(id=>Number(photoElement(id).value));
+  const [top,height,step,count]=vals;
+  const data={top:top/file.height,height:height/file.height,step:step/file.height,count};
+  if(!photoValidRows(data)||!Number.isInteger(count)){toast('행 위치, 높이, 간격, 개수를 확인해 주세요.');return;}
+  if(all){photoTemplate.rowLayout=data;photoTask.files.forEach(f=>f.rows=photoRowsFromTemplate(f.height,data));photoSaveTemplate();}
+  else file.rows=photoRowsFromTemplate(file.height,data);
+  photoDraw();toast(all?'모든 사진의 행 위치를 변경했어요.':'현재 사진의 행 위치를 변경했어요.');
+}
+function photoMakeSheet(file,key){const crop=photoTemplate.crop[key],pieces=[];
+  for(const row of file.rows){const x=Math.floor(file.width*crop.x[0]),x2=Math.ceil(file.width*crop.x[1]),y=Math.floor(row.top+row.height*crop.y[0]),y2=Math.ceil(row.top+row.height*crop.y[1]);pieces.push({x,y,w:Math.max(1,x2-x),h:Math.max(1,y2-y)});}
+  if(!pieces.length)return null;
+  const scale=Math.min(2.1,Math.max(1.3,650/Math.max(...pieces.map(r=>r.w)))),blockH=Math.max(87,Math.ceil(Math.max(...pieces.map(r=>r.h))*scale)+22),width=Math.ceil(Math.max(...pieces.map(r=>r.w))*scale+45),canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=blockH*pieces.length;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,width,canvas.height);
+  pieces.forEach((r,i)=>ctx.drawImage(file.img,r.x,r.y,r.w,r.h,14,blockH*i+Math.round((blockH-r.h*scale)/2),Math.round(r.w*scale),Math.round(r.h*scale)));
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height);
+  if(key!=='guild'){for(let j=0;j<data.data.length;j+=4){const d=data.data,l=d[j]*.299+d[j+1]*.587+d[j+2]*.114,v=l<150?0:l<189?66:255;d[j]=d[j+1]=d[j+2]=v;}ctx.putImageData(data,0,0);}
+  return {canvas,blockH};
+}
+function photoReadSheet(data,blockH,count,key){const chunks=Array.from({length:count},()=>[]);
+  const lines=Array.isArray(data.lines)&&data.lines.length?data.lines:Array.isArray(data.blocks)?data.blocks.flatMap(b=>(b.paragraphs||[]).flatMap(p=>p.lines||[])):[];
+  for(const line of lines){const box=line.bbox||line,mid=((box.y0??0)+(box.y1??0))/2,i=Math.floor(mid/blockH);if(i>=0&&i<count&&String(line.text||'').trim())chunks[i].push({text:line.text.trim(),x:box.x0??0,y:mid});}
+  const results=chunks.map(a=>a.sort((x,y)=>x.y-y.y||x.x-y.x).map(x=>x.text).join(' ').trim());
+  if(!lines.length&&data.text){const fall=String(data.text).split(/[\r\n]+/).map(x=>x.trim()).filter(Boolean);fall.slice(0,count).forEach((x,i)=>results[i]=x);}
+  return results.map(x=>{
+    if(key==='nickname')return cleanName(x);
+    if(key==='score')return x.replace(/[Oo]/g,'0').replace(/[^0-9,]/g,'').replace(/,/g,'');
+    return x;
+  });
+}
+async function photoOCR(){if(!photoTask||photoTask.busy)return;if(!photoTask.files.length){toast('사진을 먼저 선택해 주세요.');return;}
+  const task=photoTask;task.busy=true;photoElement('photoRun').disabled=true;let worker=null;
+  const status=msg=>{if(task===photoTask&&photoElement('photoStatus'))photoElement('photoStatus').textContent=msg;};
+  try{status('한국어/영어 OCR 엔진 준비 중…');await loadOCR();worker=await window.Tesseract.createWorker(['kor','eng']);const result=[];
+    const fields=task.target==='weeks'||task.target==='plague'?['nickname','score']:['nickname'];
+    for(let i=0;i<task.files.length;i++){
+      const file=task.files[i];if(!file.rows.length){status(`${i+1}번째 사진의 행을 찾지 못했어요. 행 위치를 설정해 주세요.`);continue;}
+      const values={};for(const key of fields){status(`${i+1}/${task.files.length}장 ${PHOTO_FIELDS[key].label} 인식 중…`);const s=photoMakeSheet(file,key);if(!s)continue;
+        await worker.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:key==='score'?'0123456789,.: ':''});
+        const recognized=await worker.recognize(s.canvas,{}, {blocks:true});values[key]=photoReadSheet(recognized.data,s.blockH,file.rows.length,key);
+      }
+      for(let j=0;j<file.rows.length;j++){
+        const name=(values.nickname?.[j]||'').trim(),raw=values.score?.[j]||'';
+        if(!name||isGuildLine(name))continue;
+        const obj={name,score:raw?Number(raw):NaN};
+        if(task.target==='weeks'&&!Number.isFinite(obj.score))continue;
+        if(task.target==='plague'&&(!Number.isFinite(obj.score)||obj.score>999))obj.score=NaN;
+        result.push(obj);
+      }
+    }
+    task.results=task.target==='weeks'?dedupeRows(result).rows:result.filter((r,i,a)=>a.findIndex(x=>norm(x.name)===norm(r.name))===i);
+    status(`완료! ${task.results.length}명 추출. 아래에서 수정한 뒤 입력창에 반영하세요.`);
+    photoRenderResults();
+    if(!task.results.length)toast('인식 결과가 없어요. 색깔 상자와 행 간격을 조정해 다시 추출해 주세요.');
+  }catch(e){console.error(e);status('사진 분석 실패: '+(e.message||e));toast('OCR 인식에 실패했어요. 인터넷 연결이나 사진을 확인해 주세요.');}
+  finally{if(worker)await worker.terminate().catch(()=>{});task.busy=false;const button=photoElement('photoRun');if(button)button.disabled=false;}
+}
+function photoRenderResults(){if(!photoTask)return;const target=photoTask.target,box=photoElement('photoResults'),list=photoElement('photoResultRows');box.style.display='block';
+  photoElement('photoResultCount').textContent=photoTask.results.length+'명';list.replaceChildren();for(const r of photoTask.results){
+    const line=document.createElement('div');line.className='photoResultLine';const name=document.createElement('input');name.className='photoResultName';name.value=r.name;name.placeholder='닉네임';name.setAttribute('aria-label','닉네임');line.append(name);
+    if(target==='weeks'||target==='plague'){const score=document.createElement('input');score.type='text';score.inputMode='numeric';score.className='photoResultScore';score.value=Number.isFinite(r.score)?r.score:'';score.placeholder=target==='plague'?'난이도(선택)':'점수';score.setAttribute('aria-label',target==='plague'?'난이도':'점수');line.append(score);}else name.classList.add('photoSingleName');
+    const remove=document.createElement('button');remove.type='button';remove.textContent='✕';remove.setAttribute('aria-label','결과 삭제');remove.onclick=()=>line.remove();line.append(remove);list.append(line);
+  }
+}
+function photoApplyResults(){if(!photoTask)return;const task=photoTask;
+  let items=[...photoRoot().querySelectorAll('.photoResultLine')].map(row=>({name:row.querySelector('.photoResultName')?.value.trim()||'',score:(()=>{const raw=(row.querySelector('.photoResultScore')?.value||'').replace(/[^0-9]/g,'');return raw?Number(raw):NaN;})()})).filter(x=>x.name);
+  if(!items.length){toast('반영할 닉네임이 없어요.');return;}
+  if(task.target==='weeks'){
+    const valid=items.filter(x=>Number.isFinite(x.score)&&x.score>=0);
+    if(valid.length!==items.length){toast('길드전 점수를 확인해 주세요.');return;}
+    preview=dedupeRows([...preview,...valid]).rows;
+    photoClose();previewModal();toast('사진 결과를 입력 확인창에 추가했어요. 닉네임/점수를 검토 후 저장해 주세요.');
+    return;
+  }
+  if(task.target==='plague')items=items.map(x=>({...x,difficulty:Number.isInteger(x.score)&&x.score>0&&x.score<=999?String(x.score):''}));
+  withNicknameReview(items,updated=>{
+    if(!photoTask)return;
+    const which=photoTask.target,textarea=document.querySelector(which==='members'?'#bulkNames':'#eventNames');
+    if(!textarea){toast('등록할 화면을 먼저 열어 주세요.');return;}
+    const additions=updated.map(r=>which==='plague'&&r.difficulty?`${r.name}, ${r.difficulty}`:r.name).join('\n');
+    textarea.value=[textarea.value.trim(),additions].filter(Boolean).join('\n');
+    photoClose();toast(`${updated.length}명 인식 결과를 입력창에 반영했어요. 등록 버튼을 눌러 저장하세요.`);
+  },'사진에서 추출한 닉네임 검토');
+}
+// ---------- end photo importer ----------
+
+// Use delegated handlers to keep the interface responsive after rerender.
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.tab){setTab(d.tab);return;}if(d.openPhoto){openPhotoEditor(d.openPhoto);return;}if(d.eventTab){eventTab=d.eventTab;render();return;}if(d.manageTab){manageTab=d.manageTab;render();return;}if(d.editMember){memberModal(d.editMember);return;}if('closeModal'in d){closeModal();return;}if('addMember'in d){const name=(document.querySelector('#newName')?.value||'').trim(),grade=document.querySelector('#newGrade')?.value||'R5';if(!name){toast('닉네임을 입력해 주세요.');return;}if(state.members.some(m=>norm(m.name)===norm(name))){toast('이미 등록된 닉네임이에요.');return;}withNicknameReview([{name}],items=>finishMembersBulk(items,grade),'길드원 추가');return;}if('bulkMember'in d){const names=parseNames(document.querySelector('#bulkNames')?.value||''),grade=document.querySelector('#bulkGrade')?.value||'R5';if(!names.length){toast('등록할 닉네임을 입력해 주세요.');return;}withNicknameReview(names,items=>finishMembersBulk(items,grade),'길드원 일괄 등록');return;}if(d.saveMember){const m=state.members.find(x=>x.id===d.saveMember);if(!m)return;const newName=document.querySelector('#editName')?.value?.trim()||'',newGrade=document.querySelector('#editGrade')?.value||m.grade;if(!newName){toast('닉네임을 입력해 주세요.');return;}if(state.members.some(x=>x.id!==m.id&&norm(x.name)===norm(newName))){toast('이미 있는 닉네임입니다.');return;}renameLinked(m.name,newName);m.name=newName;m.grade=newGrade;save();closeModal();render();toast('길드원 정보를 수정했어요.');return;}if(d.deleteMember){let m=state.members.find(x=>x.id===d.deleteMember);if(!m)return;if(!confirm(`'${m.name}' 길드원을 삭제할까요?\n기존 주차 기록은 유지되며, 참여자 목록과의 비교 대상에서 제외됩니다.`))return;state.members=state.members.filter(x=>x.id!==m.id);delete state.events.plague.difficulty[m.id];save();closeModal();render();toast('길드원을 삭제했어요.');return;}if(d.saveEvent){const area=document.querySelector('#eventNames');if(!area)return;const k=d.saveEvent,items=k==='plague'?parsePlagueNames(area.value):parseNames(area.value);withNicknameReview(items,updated=>finishEventNames(k,updated),eventsInfo[k].label+' 명단 등록');return;}if(d.clearEvent){if(!confirm(`${eventsInfo[d.clearEvent].label}의 입력 명단을 모두 지울까요?`))return;state.events[d.clearEvent].items=[];save();render();toast('명단을 비웠어요.');return;}if(d.openPreview!==undefined){previewModal();return;}if(d.extractImages!==undefined){extractImages();return;}if(d.cancelEditWeek!==undefined){editWeekId=null;preview=[];selectedFiles=[];render();return;}if(d.editWeek){editWeekId=d.editWeek;preview=[];selectedFiles=[];manageTab='weeks';render();document.querySelector('#weekLabel')?.scrollIntoView({behavior:'smooth',block:'center'});return;}if(d.deleteWeek){let w=state.weeks.find(x=>x.id===d.deleteWeek);if(!w)return;if(!confirm(`'${w.label}' 주차 기록을 삭제할까요?`))return;state.weeks=state.weeks.filter(x=>x.id!==w.id);if(editWeekId===w.id)editWeekId=null;save();render();toast('주차 기록을 삭제했어요.');return;}if(d.export!==undefined){exportData();return;}if(d.exportHtml!==undefined){exportPortableHTML();return;}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='rankSortMode'){rankSortMode=t.value==='grade'?'grade':'rank';renderRank();return;}if(t.id==='rankSortWeek'){rankSortWeekId=t.value;renderRank();return;}if(t.id==='rankPhotos'){selectedFiles=Array.from(t.files||[]);refreshSelectedFiles();status(selectedFiles.length?`${selectedFiles.length}장의 사진을 선택했어요. 이제 추출 버튼을 눌러 주세요.`:'');}if(t.id==='importFile'){importData(t.files?.[0]);}if(t.dataset.difficulty){const v=t.value;const id=t.dataset.difficulty;const m=state.members.find(x=>x.id===id);if(v&&Number.isInteger(Number(v))&&Number(v)>0&&Number(v)<=999)state.events.plague.difficulty[id]=v;else{delete state.events.plague.difficulty[id];t.value='';}if(m){const record=state.events.plague.items.find(x=>norm(x.name)===norm(m.name));if(record)record.difficulty=state.events.plague.difficulty[id]||'';}save();toast('난이도를 저장했어요.');}});
+render();
+// Optional default-data.json seeds only brand-new installations; it never replaces existing user changes.
+if(allowExternalSeed&&location.protocol.startsWith('http')){const original=JSON.stringify(state);fetch('./default-data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(raw=>{if(!raw||!Array.isArray(raw.members)||!Array.isArray(raw.weeks))return;const incoming=sanitizeState(raw);if(!incoming.members.length&&!incoming.weeks.length&&!Object.values(incoming.events).some(e=>e.items.length))return;if(JSON.stringify(state)===original&&localStorage.getItem(KEY)===original){state=incoming;save();render();}}).catch(()=>{});}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
