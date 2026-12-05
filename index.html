@@ -175,11 +175,38 @@ function rankDisplayRows(){
   }
   return rows;
 }
+function gradeChangeRows(week){
+  const lookup=rankRows(week);
+  return sortedMembers().flatMap(m=>{const e=lookup.get(norm(m.name));if(!e)return [];const next=weekGrade(m,e.score);return next===m.grade?[]:[{id:m.id,name:m.name,old:m.grade,next,score:e.score,up:grades.indexOf(next)<grades.indexOf(m.grade)}];});
+}
+function exportGradeChanges(w,rows){
+ const pages=[],W=1240,H=1754,per=30,up=rows.filter(r=>r.up).length;
+ for(let start=0;start<rows.length;start+=per){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ const text=(v,x,y,size=26,color='#282943',align='left',bold=false,max=undefined)=>{g.font=`${bold?'bold ':''}${size}px -apple-system, sans-serif`;g.fillStyle=color;g.textAlign=align;g.fillText(String(v),x,y,max)};
+ g.fillStyle='#7667e8';g.fillRect(0,0,W,18);text('HOXY 길드원 등급 변동',65,95,46,'#282943','left',true);text(w.label,65,153,34,'#7667e8','left',true,1110);text(`전체 ${rows.length}명 · 상승 ${up}명 · 하락 ${rows.length-up}명`,65,205,27);g.fillStyle='#efecff';g.fillRect(65,230,1110,48);
+ text('닉네임',85,263,25);text('점수',735,263,25,'#282943','right');text('기존 등급',850,263,25,'#282943','center');text('변동 등급',1020,263,25,'#282943','center');
+ rows.slice(start,start+per).forEach((r,i)=>{const y=278+i*45;if(i%2===0){g.fillStyle='#f8f7fc';g.fillRect(65,y,1110,45)}text(r.name,85,y+31,27,'#282943','left',true,410);text(fmt(r.score),735,y+31,26,'#282943','right',false,220);text(r.old,850,y+31,26,'#282943','center');text((r.up?'▲ ':'▼ ')+r.next,1020,y+31,26,r.up?'#16805a':'#c34359','center',true);});
+ text('HOXY | 선택 주차 기준 등급 변경 대상',65,1690,21,'#77758a');text(`${Math.floor(start/per)+1} / ${Math.ceil(rows.length/per)}`,1175,1690,21,'#77758a','right');pages.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.94).split(',')[1]),x=>x.charCodeAt(0)));}
+ const enc=new TextEncoder(),parts=[],offsets=[0];let pos=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);pos+=b.length};const obj=(n,body)=>{offsets[n]=pos;add(`${n} 0 obj\n`);body();add('\nendobj\n')};add('%PDF-1.4\n');obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>add(`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`));pages.forEach((jpg,i)=>{const n=3+i*3;obj(n,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im ${n+1} 0 R >> >> /Contents ${n+2} 0 R >>`));obj(n+1,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);add(jpg);add('\nendstream')});const stream='q 595.28 0 0 841.89 0 0 cm /Im Do Q\n';obj(n+2,()=>add(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`))});const cross=pos;add(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);for(let i=1;i<offsets.length;i++)add(`${String(offsets[i]).padStart(10,'0')} 00000 n \n`);add(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${cross}\n%%EOF\n`);const blob=new Blob(parts,{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='HOXY_등급변동_'+w.label.replace(/[\\/:*?"<>|]/g,'_')+'.pdf' ;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('PDF 내보내기를 실행했어요.');
+}
+
+function openGradeChanges(){
+  const weeks=[...state.weeks].sort((a,b)=>b.createdAt-a.createdAt);
+  showModal(`<h2>등급 변동 확인</h2><p class="hint">현재 길드원 등급과 선택한 주차의 점수 등급을 비교합니다. 일괄 적용을 누르면 실제 길드원 등급이 변경됩니다.</p><label class="label" for="changeWeek">주차 선택</label><select id="changeWeek" class="field">${weeks.map(w=>`<option value="${esc(w.id)}">${esc(w.label)}</option>`).join('')}</select><div id="changeResults" class="mt12" aria-live="polite"></div><button id="changeApply" class="btn primary wide mt12">변동 등급 일괄 적용</button><button id="changePDF" class="btn outline wide mt12">등급 변동 PDF 저장</button><button class="btn outline wide mt12" data-close-modal>닫기</button>`);
+  const sel=document.getElementById('changeWeek');if(weeks.some(w=>w.id===rankSortWeekId))sel.value=rankSortWeekId;
+  let appliedReport=null;
+  const apply=document.getElementById("changeApply"),pdf=document.getElementById("changePDF");
+  function update(){const w=weeks.find(w=>w.id===sel.value);const out=document.getElementById('changeResults');if(!w){out.innerHTML=empty('등록된 주차가 없어요.');return;}const rows=gradeChangeRows(w);apply.disabled=!rows.length;pdf.disabled=!rows.length&&!appliedReport;const up=rows.filter(r=>r.up).length;out.innerHTML=`<div class="notice">변동 <b>${rows.length}명</b> · 상승 ${up}명 · 하락 ${rows.length-up}명</div>${rows.length?`<div class="tableScroll"><table class="matrix" style="width:100%;min-width:0"><thead><tr><th>닉네임 / 점수</th><th>기존 등급</th><th>변동 등급</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="text-align:left;overflow-wrap:anywhere"><b>${esc(r.name)}</b><div class="score">${fmt(r.score)}점</div></td><td>${gradeBadge(r.old)}</td><td>${gradeBadge(r.next)}<div style="font-size:11px;color:${r.up?'#16805a':'#c34359'}">${r.up?'▲ 상승':'▼ 하락'}</div></td></tr>`).join('')}</tbody></table></div>`:empty('등급이 다른 길드원이 없어요.','✓')}<p class="hint mt8">점수 미기록자 및 기존 R4·R5는 제외합니다.</p>`;}
+  sel.addEventListener('change',()=>{appliedReport=null;pdf.textContent='등급 변동 PDF 저장';update()});
+  apply.onclick=()=>{const w=weeks.find(w=>w.id===sel.value);if(!w)return;const rows=gradeChangeRows(w);if(!rows.length||!confirm(`${w.label} 기준 ${rows.length}명의 실제 등급을 변경할까요?`))return;const changes=new Map(rows.map(r=>[r.id,r.next]));const old=state.members;state.members=old.map(m=>changes.has(m.id)?{...m,grade:changes.get(m.id)}:m);if(!save()){state.members=old;return;}appliedReport={w,rows};pdf.textContent='적용한 등급 변동 PDF 저장';render();update();toast(`${rows.length}명 등급 변경 완료`);};
+  pdf.onclick=()=>{const w=weeks.find(w=>w.id===sel.value);if(!w)return;const rows=appliedReport?.rows||gradeChangeRows(w);if(rows.length)exportGradeChanges(w,rows);};update();
+}
 function renderRank(){
   const people=sortedMembers(),weeks=recentWeeks(),lookups=weeks.map(rankRows),rows=rankDisplayRows();
   const focusIndex=Math.max(0,weeks.findIndex(w=>w.id===rankSortWeekId));
   let html=hero('WEEKLY RANKINGS','길드전 순위 🏆',`<span>최근 <b>${weeks.length}</b>주</span><span>길드원 <b>${people.length}</b>명</span>`);
-  html+=`<div class="notice">주간 등급 기준: <b>2천만 이하 R1</b> · <b>2천만 초과~4천만 이하 R2</b> · <b>4천만 초과 R3</b>. 기존 R4·R5는 유지되고 길드원 목록의 등급은 바뀌지 않아요.</div>`;
+  html+=`<div class="notice">주간 등급 기준: <b>2천만 이하 R1</b> · <b>2천만 초과~4천만 이하 R2</b> · <b>4천만 초과 R3</b>. 기존 R4·R5는 유지되고 변동 확인에서 일괄 적용하기 전까지 길드원 목록의 등급은 바뀌지 않아요.</div>`;
+  html+=`<button id="gradeChanges" class="btn primary wide mt12" ${weeks.length?'':'disabled'}>변동 확인</button>`;
   if(!weeks.length){html+=`<div class="mt16">${empty('등록된 주차가 없어요.<br>길드원 관리 → 길드전 순위 입력에서 추가해 주세요.','🏆')}</div>`;}
   else{
     html+=`<div class="rankToolbar"><label for="rankSortMode">표시 순서<select id="rankSortMode"><option value="rank" ${rankSortMode==='rank'?'selected':''}>🏆 순위 오름차순 (1위 →)</option><option value="grade" ${rankSortMode==='grade'?'selected':''}>R5 → R1 등급순</option></select></label><label for="rankSortWeek">순위 정렬 기준 주차<select id="rankSortWeek" ${rankSortMode==='grade'?'disabled':''}>${weeks.map(w=>`<option value="${esc(w.id)}" ${rankSortWeekId===w.id?'selected':''}>${esc(w.label)}</option>`).join('')}</select></label></div>`;
@@ -191,6 +218,7 @@ function renderRank(){
     if(unmatched.length)html+=`<div class="notice warn mt12">길드원 목록에 없는 닉네임: ${esc(unmatched.join(' · '))}. 길드원 목록에 등록하거나 입력된 이름을 수정해 주세요.</div>`;
   }
   screen.innerHTML=html;
+  document.getElementById("gradeChanges")?.addEventListener("click",openGradeChanges);
   document.getElementById("exportWeekPDF")?.addEventListener("click",()=>exportWeekPDF(false));
   document.getElementById("exportAllPDF")?.addEventListener("click",()=>exportWeekPDF(true));
 }
